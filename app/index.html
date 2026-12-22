@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1c8fd6"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KFU Work"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>KFU Work</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1c8fd6"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KFU Work"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Hashar — студенты помогают студентам</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>[hidden]{display:none!important}
@@ -110,7 +110,7 @@ button{font-family:var(--f)}
 .tls li.d{color:var(--ink)}.tls li.d:before{background:var(--ok);border-color:var(--ok)}
 .tls li.c{color:var(--ink);font-weight:700}.tls li.c:before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--sep);padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px))}
-.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .tab{background:none;border:0;color:var(--hint);font:600 11px var(--f);cursor:pointer;display:grid;justify-items:center;gap:2px;padding:2px 0;position:relative}
 .tab[aria-current="page"]{color:var(--accent)}
 .dot{position:absolute;top:0;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--hot);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
@@ -181,7 +181,7 @@ body.no-tabs .tabs{display:none}
 <div class="app">
   <section class="view login" id="v-login" hidden>
     <img class="lg-ic" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235cc6f7'/%3E%3Cstop offset='1' stop-color='%231c8fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Cpath d='M196 168v-22a30 30 0 0 1 30-30h60a30 30 0 0 1 30 30v22' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Crect x='108' y='168' width='296' height='220' rx='44' fill='%23fff'/%3E%3Cpath d='M190 280l46 46 92-98' fill='none' stroke='%231c8fd6' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-    <h1>KFU Work</h1>
+    <h1>Hashar</h1>
     <p data-t="lg_p"></p>
     <div id="tgLogin" class="lg-w"></div>
     <p class="small" data-t="lg_note"></p>
@@ -193,11 +193,20 @@ body.no-tabs .tabs{display:none}
   </section>
 
   <section class="view" id="v-home">
-    <div class="top"><span class="brand"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235cc6f7'/%3E%3Cstop offset='1' stop-color='%231c8fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Cpath d='M196 168v-22a30 30 0 0 1 30-30h60a30 30 0 0 1 30 30v22' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Crect x='108' y='168' width='296' height='220' rx='44' fill='%23fff'/%3E%3Cpath d='M190 280l46 46 92-98' fill='none' stroke='%231c8fd6' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">KFU Work</span>
+    <div class="top"><span class="brand"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235cc6f7'/%3E%3Cstop offset='1' stop-color='%231c8fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Cpath d='M196 168v-22a30 30 0 0 1 30-30h60a30 30 0 0 1 30 30v22' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Crect x='108' y='168' width='296' height='220' rx='44' fill='%23fff'/%3E%3Cpath d='M190 280l46 46 92-98' fill='none' stroke='%231c8fd6' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">Hashar</span>
       <button class="chip" type="button" id="langBtn" aria-label="Language" style="padding:6px 12px">RU</button></div>
     <div class="seg" role="group" aria-label="Role" id="roleSeg"><button type="button" data-role="student" data-t="r_st"></button><button type="button" data-role="client" data-t="r_cl"></button><button type="button" data-role="curator" data-t="r_cu"></button></div>
     <div id="homeBody"></div>
     <p class="demo-note" data-t="demo"></p>
+  </section>
+
+  <section class="view" id="v-mats" hidden>
+    <div class="top"><h1 data-t="t_mats"></h1></div>
+    <p class="small" data-t="mats_p" style="margin:0 2px 10px;color:var(--hint)"></p>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--hint)" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" data-tp="mats_s" aria-label="Search"></label>
+    <div class="chips" id="mchips"></div>
+    <div class="grp" id="matList"></div>
+    <button class="main" type="button" id="addMatBtn" data-t="mat_add"></button>
   </section>
 
   <section class="view" id="v-orders" hidden>
@@ -222,6 +231,7 @@ body.no-tabs .tabs{display:none}
 
 <nav class="tabs" aria-label="Menu"><div class="in">
   <button class="tab" type="button" data-tab="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span data-t="tb1"></span></button>
+  <button class="tab" type="button" data-tab="mats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span data-t="t_mats"></span></button>
   <button class="tab" type="button" data-tab="orders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-t="t_orders"></span></button>
   <button class="tab" type="button" data-tab="mine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span id="mineTab"></span><span class="dot" id="mineDot" hidden>0</span></button>
   <button class="tab" type="button" data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg><span data-t="tb4"></span></button>
@@ -236,6 +246,12 @@ var tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()
 var $=function(id){return document.getElementById(id)};
 // T[key] = [ru, uz, en]
 var T={
+t_mats:['Материалы','Materiallar','Materials'],mats_p:['Конспекты, билеты и шпаргалки от однокурсников. Делитесь ссылками — это и есть хашар.','Kursdoshlardan konspekt, bilet va shpargalkalar. Havolalar bilan boʻlishing — bu hashar.','Notes, exam questions and cheat sheets from coursemates. Share links — that’s hashar.'],
+mats_s:['Предмет или тема','Fan yoki mavzu','Subject or topic'],mat_add:['+ Поделиться материалом','+ Material ulashish','+ Share a material'],m_all:['Все','Hammasi','All'],m_mine:['Мой курс','Mening kursim','My year'],
+nomats:['Пока пусто. Поделитесь первым — конспектом, билетами или полезной ссылкой.','Hozircha boʻsh. Birinchi boʻlib konspekt, biletlar yoki foydali havola ulashing.','Nothing yet. Be the first to share notes, exam questions or a useful link.'],
+m_title:['Название','Nomi','Title'],m_title_ph:['Например: Билеты по микроэкономике 2026','Masalan: Mikroiqtisodiyot biletlari 2026','e.g. Microeconomics exam questions 2026'],m_subj:['Предмет','Fan','Subject'],m_url:['Ссылка (Telegram, Google Drive…)','Havola (Telegram, Google Drive…)','Link (Telegram, Google Drive…)'],m_course:['Курс','Kurs','Year'],
+m_send:['Опубликовать','Eʼlon qilish','Publish'],m_ok:['Спасибо! Материал опубликован','Rahmat! Material eʼlon qilindi','Thanks! Material published'],m_open:['Открыть','Ochish','Open'],m_help:['Полезно','Foydali','Helpful'],m_del:['Удалить','Oʻchirish','Delete'],m_by:['Добавил(а)','Qoʻshdi','Shared by'],m_note:['Только ссылки на свои или открытые материалы. Не выкладывайте чужое платное и личные данные.','Faqat oʻzingizning yoki ochiq materiallar havolasi. Pullik va shaxsiy maʼlumotlarni joylamang.','Only links to your own or open materials. No paid content of others or personal data.'],
+study:['Учёба','Oʻqish','Study'],s_uni:['Вуз','OTM','University'],s_fac:['Факультет','Fakultet','Faculty'],s_course:['Курс','Kurs','Year'],s_grp:['Группа','Guruh','Group'],
 r_st:['Студент','Talaba','Student'],r_cl:['Клиент','Mijoz','Client'],r_cu:['Куратор','Kurator','Curator'],
 demo:['Демо: данные хранятся только на этом устройстве. В боте @KFUhire_bot будут настоящие заказы.','Demo: maʼlumotlar faqat shu qurilmada saqlanadi. @KFUhire_bot botida haqiqiy buyurtmalar boʻladi.','Demo: data stays on this device. The @KFUhire_bot bot will have real orders.'],
 t_orders:['Заказы','Buyurtmalar','Orders'],search:['Поиск заказов','Buyurtma qidirish','Search orders'],s_new:['Новые','Yangi','Newest'],s_price:['Дороже','Qimmatroq','Top pay'],s_soon:['Срочные','Shoshilinch','Urgent'],
@@ -260,7 +276,7 @@ pass_no:['ПАСПОРТ КАРЬЕРЫ','KARYERA PASPORTI','CAREER PASSPORT'],s
 badges:['Бейджи кураторов','Kurator nishonlari','Curator badges'],my_sk:['Мои навыки — по ним подбираем заказы','Koʻnikmalarim — shular boʻyicha buyurtma tanlaymiz','My skills — we match orders to these'],
 records:['Записи о работах','Ishlar yozuvlari','Work records'],chk:['Проверено куратором','Kurator tekshirgan','Checked by a curator'],share:['Поделиться паспортом','Pasportni ulashish','Share passport'],
 settings:['Настройки','Sozlamalar','Settings'],s_name:['Имя','Ism','Name'],s_lang:['Язык','Til','Language'],s_theme:['Тема','Mavzu','Theme'],th_a:['Как в системе','Tizimdagidek','System'],th_l:['Светлая','Yorugʻ','Light'],th_d:['Тёмная','Qorongʻi','Dark'],
-s_notif:['Уведомления о новых заказах','Yangi buyurtmalar haqida xabarnoma','New order notifications'],s_bot:['Открыть бота @KFUhire_bot','@KFUhire_bot botini ochish','Open @KFUhire_bot'],s_site:['Сайт KFU Work','KFU Work sayti','KFU Work website'],s_reset:['Сбросить демо-данные','Demo-maʼlumotlarni tozalash','Reset demo data'],
+s_notif:['Уведомления о новых заказах','Yangi buyurtmalar haqida xabarnoma','New order notifications'],s_bot:['Открыть бота @KFUhire_bot','@KFUhire_bot botini ochish','Open @KFUhire_bot'],s_site:['Сайт Hashar','Hashar sayti','Hashar website'],s_reset:['Сбросить демо-данные','Demo-maʼlumotlarni tozalash','Reset demo data'],
 to_badge:['до бейджа «Надёжный»','«Ishonchli» nishonigacha','to the “Reliable” badge'],more:['Ещё','Yana',''],ord_w:['заказа','ta buyurtma','more orders'],
 apply:['Откликнуться','Javob berish','Apply'],tpl_l:['Сообщение заказчику','Buyurtmachiga xabar','Message to the client'],empty_msg:['Напишите пару слов заказчику','Buyurtmachiga bir-ikki soʻz yozing','Write a few words to the client'],
 ok_ap:['Отклик отправлен заказчику','Javob buyurtmachiga yuborildi','Application sent'],undo:['Отменить отклик','Javobni bekor qilish','Withdraw application'],undone:['Отклик отменён','Javob bekor qilindi','Application withdrawn'],
@@ -278,7 +294,7 @@ stC:[['Опубликован','Исполнитель выбран','В раб�
 nx_s:[['Демо: клиент выбрал вас','Начать работу','Сдать работу куратору','Ждём проверку куратора',''],['Demo: mijoz sizni tanladi','Ishni boshlash','Ishni kuratorga topshirish','Kurator tekshiruvini kutamiz',''],['Demo: client picks you','Start work','Submit to curator','Waiting for the curator','']],
 nx_c:[['Смотреть отклики','Демо: студент сдал работу','Демо: студент сдал работу','Ждём проверку куратора','Принять и оценить'],['Javoblarni koʻrish','Demo: talaba ishni topshirdi','Demo: talaba ishni topshirdi','Kurator tekshiruvini kutamiz','Qabul qilish va baholash'],['See applicants','Demo: student delivered','Demo: student delivered','Waiting for the curator','Accept and rate']],
 as_cu:['Открыть как куратор','Kurator sifatida ochish','Open as curator'],
-lg_p:['Биржа услуг студентов КФУ Джизак. Войдите через Telegram, и все ваши заказы, отклики и Паспорт будут здесь.','QFU Jizzax talabalari xizmatlar birjasi. Telegram orqali kiring — barcha buyurtmalar, javoblar va Pasport shu yerda boʻladi.','Student services marketplace of KFU Jizzakh. Log in with Telegram and all your orders, applications and Passport will be here.'],
+lg_p:['Hashar — студенты помогают студентам: материалы к учёбе и подработка. Войдите через Telegram, и все ваши заказы, отклики и Паспорт будут здесь.','Hashar — talabalar bir-biriga yordam beradi: oʻqish uchun materiallar va qoʻshimcha ish. Telegram orqali kiring — barcha buyurtmalar, javoblar va Pasport shu yerda boʻladi.','Student services marketplace of KFU Jizzakh. Log in with Telegram and all your orders, applications and Passport will be here.'],
 lg_note:['Те же данные, что в боте @KFUhire_bot. Пароль не нужен.','@KFUhire_bot botidagi maʼlumotlar. Parol kerak emas.','Same data as in the @KFUhire_bot bot. No password needed.'],
 lg_demo:['Посмотреть демо без входа','Kirmasdan demoni koʻrish','Try the demo without logging in'],inst:['📲 Установить приложение','📲 Ilovani oʻrnatish','📲 Install the app'],
 ios:['На iPhone: нажмите «Поделиться» внизу Safari, затем «На экран Домой».','iPhone’da: Safari pastidagi «Ulashish» → «Bosh ekranga».','On iPhone: tap Share in Safari, then “Add to Home Screen”.'],
@@ -287,7 +303,7 @@ logout:['Выйти из аккаунта','Akkauntdan chiqish','Log out'],login
 paid:['Оплата получена','Toʻlov olindi','Payment received'],pend:['Заявка на вывод · в обработке','Yechish soʻrovi · koʻrib chiqilmoqda','Withdrawal · processing'],
 lost:['Клиент выбрал другого исполнителя','Mijoz boshqa ijrochini tanladi','The client picked someone else'],wait_pick:['Ждём, когда клиент выберет исполнителя','Mijoz ijrochini tanlashini kutamiz','Waiting for the client to pick'],
 working:['Студент выполняет работу','Talaba ishni bajarmoqda','The student is working'],noapps:['Откликов пока нет. Студенты получат уведомление.','Hozircha javob yoʻq. Talabalarga xabar boradi.','No applicants yet. Students will be notified.'],
-loading:['Загрузка…','Yuklanmoqda…','Loading…'],live:['Данные с сервера KFU Work','KFU Work serveridagi maʼlumotlar','Live data from the KFU Work server'],wd_live:['Заявка уйдёт администратору, выплата вручную на карту в течение 1–3 дней.','Soʻrov administratorga ketadi, toʻlov 1–3 kunda kartaga qoʻlda.','The request goes to an admin; payout to your card within 1–3 days.'],wdT:['Вывод','Yechish','Withdrawal'],
+loading:['Загрузка…','Yuklanmoqda…','Loading…'],live:['Данные с сервера Hashar','Hashar serveridagi maʼlumotlar','Live data from the Hashar server'],wd_live:['Заявка уйдёт администратору, выплата вручную на карту в течение 1–3 дней.','Soʻrov administratorga ketadi, toʻlov 1–3 kunda kartaga qoʻlda.','The request goes to an admin; payout to your card within 1–3 days.'],wdT:['Вывод','Yechish','Withdrawal'],
 new_t:['Новый заказ','Yangi buyurtma','New order'],svc:['Услуга','Xizmat','Service'],vol:['Объём','Hajm','Size'],vols:[['Малый','Средний','Большой'],['Kichik','Oʻrta','Katta'],['Small','Medium','Large']],
 urg:['Срочно (до 3 дней), +30%','Shoshilinch (3 kungacha), +30%','Urgent (up to 3 days), +30%'],o_title:['Что нужно сделать','Nima qilish kerak','What needs doing'],o_desc:['Подробности','Tafsilotlar','Details'],
 o_title_ph:['Например: логотип для кофейни','Masalan: qahvaxona uchun logotip','E.g. a logo for a coffee shop'],o_desc_ph:['Сроки, языки, пожелания, ссылки на примеры','Muddat, tillar, istaklar, namunalar','Deadline, languages, wishes, examples'],
@@ -339,7 +355,9 @@ var S=fresh();
 try{var sv=JSON.parse(localStorage.getItem('kw-v2')||'null');if(sv)for(var k in sv)S[k]=sv[k];}catch(e){}
 // online: server is the source of truth, keep only UI prefs locally
 function save(){try{if(typeof ONLINE!=='undefined'&&ONLINE)localStorage.setItem('kw-pref',JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif}));else localStorage.setItem('kw-v2',JSON.stringify(S))}catch(e){}}
-var cat='all',q='',sortBy='new',view='home';
+var cat='all',q='',sortBy='new',view='home',mq='',mcat='all';
+// demo materials (offline demo only; online they come from the server)
+var MATS=[{id:1,subj:'Микроэкономика',course:2,title:'Билеты к экзамену + ответы',url:'https://t.me/',author:'Нилуфар Т.',votes:14,voted:0,mine:0},{id:2,subj:'Английский язык',course:1,title:'Конспект: Present Perfect за 1 страницу',url:'https://t.me/',author:'Азиз К.',votes:9,voted:0,mine:0},{id:3,subj:'Информатика',course:1,title:'Excel: шпаргалка по формулам',url:'https://t.me/',author:'Жасур Р.',votes:6,voted:0,mine:0}];
 function loc(){return lang==='en'?'en-US':'ru-RU'}
 function num(n){return Math.round(n).toLocaleString(loc())}
 function fmt(n){return n>=1000000?(n/1000000).toLocaleString(loc(),{maximumFractionDigits:1})+t('mln'):num(n)}
@@ -357,9 +375,9 @@ var NEED_LOGIN=!INTG&&!LOGIN&&!DEMO&&location.protocol==='https:';
 function authHeader(){return INTG?{'x-init-data':tg.initData}:{'x-tg-login':LOGIN}}
 window.onTelegramAuth=function(u){try{localStorage.setItem('kw-login',JSON.stringify(u));sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()};
 function logout(){try{localStorage.removeItem('kw-login');sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()}
-var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером'},
- uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq'},
- en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server'}};
+var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажите предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа'},
+ uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq',mat_title:'Nomi juda qisqa',mat_subj:'Fanni yozing',mat_url:'https:// bilan boshlanadigan havola kerak',forbidden:'Ruxsat yoʻq'},
+ en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server',mat_title:'Title is too short',mat_subj:'Enter the subject',mat_url:'A link starting with https:// is required',forbidden:'Not allowed'}};
 function api(action,body){var h=authHeader();h['content-type']='application/json';return fetch(API+'/api/'+action,{method:'POST',headers:h,body:JSON.stringify(body||{})})
   .then(function(r){return r.json().then(function(j){if(!r.ok){if(r.status===401&&LOGIN)logout();throw new Error(j.error||'server')}return j})})
   .then(function(s){fromServer(s);return s},function(e){var m=ERR[lang][e.message]||ERR[lang].net;toast(m);haptic('error');throw e})}
@@ -375,6 +393,8 @@ function fromServer(s){var me=s.me;ME=me;LOADING=false;S.name=me.name;S.role=me.
   S.hist=s.hist.map(function(h){return {k:h.kind,a:h.amount,o:h.order_id,t:h.title,m:h.method,pend:h.status==='pending',ts:h.ts}});
   S.rec=s.records.map(function(r){return {t:r.title,r:r.rating||'—'}});S.bdg=s.badges;S.jobs=s.records.length;S.cu=s.cu;S.fund=s.fund;
   QUEUE=s.queue.map(function(o){return {k:'srv',id:o.id,o:{id:o.id,cat:o.cat,p:o.price,days:o.days,title:o.title,desc:o.descr},who:o.worker_name||'—'}});
+  MATS=(s.mats||[]).map(function(m){return {id:m.id,subj:m.subj,course:m.course,title:m.title,url:m.url,author:m.author,votes:m.votes,voted:m.voted,mine:m.user_id===me.id}});
+  S.uni=me.uni||'';S.fac=me.fac||'';S.course=me.course||null;S.grp=me.grp||'';
   render();}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function haptic(kind){try{if(!tg||!tg.HapticFeedback)return;kind?tg.HapticFeedback.notificationOccurred(kind):tg.HapticFeedback.selectionChanged()}catch(e){}}
@@ -441,6 +461,26 @@ function renderMine(){var b=$('mineBody');b.textContent='';
   else b.appendChild(queueList());
 }
 
+/* ---------- MATERIALS ---------- */
+function renderMats(){var l=MATS.filter(function(m){return (mcat==='all'||mcat==='mine'&&S.course&&m.course===S.course)&&(m.title+' '+m.subj).toLowerCase().indexOf(mq)>-1});
+  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'▤');ic.style.background='#34c759';return row({icon:ic,t:m.title,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:'♥ '+m.votes,click:function(){openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
+  var ch=$('mchips');ch.textContent='';[['all',t('m_all')],['mine',t('m_mine')]].forEach(function(x){var b=el('button','chip',x[1]);b.type='button';b.setAttribute('aria-pressed',String(x[0]===mcat));b.addEventListener('click',function(){mcat=x[0];renderMats();haptic()});ch.appendChild(b)});
+}
+function openMat(m){open(function(s){s.appendChild(el('h3',null,m.title));var mt=el('div','meta');[m.subj,m.course?m.course+' '+t('m_course').toLowerCase():null,t('m_by')+': '+(m.author||'—')].filter(Boolean).forEach(function(x){mt.appendChild(el('span',null,x))});s.appendChild(mt);
+  s.appendChild(mainBtn(t('m_open'),function(){openLink(m.url)}));
+  s.appendChild(ghostBtn((m.voted?'♥ ':'♡ ')+t('m_help')+' · '+m.votes,function(){act('vote',{mat_id:m.id},function(){m.voted=m.voted?0:1;m.votes+=m.voted?1:-1},function(){close();haptic('success')})}));
+  if(m.mine||(ME&&ME.curator)){var d=ghostBtn(t('m_del'),function(){act('delmat',{mat_id:m.id},function(){MATS=MATS.filter(function(x){return x!==m})},close)});d.style.color='#ff3b30';s.appendChild(d)}
+})}
+function openAddMat(){open(function(s){s.appendChild(el('h3',null,t('mat_add').replace('+ ','')));
+  function fld(lbl,ph,max){var w=el('label','set');w.style.display='block';w.appendChild(el('span',null,lbl));var i=el('input');i.type='text';i.maxLength=max;i.placeholder=ph||'';i.style.width='100%';i.style.marginTop='6px';w.appendChild(i);s.appendChild(w);return i}
+  var ti=fld(t('m_title'),t('m_title_ph'),80),su=fld(t('m_subj'),'',40),ur=fld(t('m_url'),'https://',300);ur.type='url';
+  var cw=el('label','set');cw.appendChild(el('span',null,t('m_course')));var cs=el('select');[1,2,3,4,5,6].forEach(function(n){var o=el('option',null,String(n));o.value=n;cs.appendChild(o)});cs.value=S.course||1;cw.appendChild(cs);s.appendChild(cw);
+  s.appendChild(el('p','small',t('m_note')));
+  s.appendChild(mainBtn(t('m_send'),function(){var b={title:ti.value.trim(),subj:su.value.trim(),url:ur.value.trim(),course:+cs.value};
+    if(!ONLINE){if(b.title.length<3||b.subj.length<2||!/^https:\/\//i.test(b.url)){toast(ERR[lang][b.title.length<3?'mat_title':b.subj.length<2?'mat_subj':'mat_url']);return}}
+    act('addmat',b,function(){MATS.unshift({id:Date.now(),subj:b.subj,course:b.course,title:b.title,url:b.url,author:S.name,votes:0,voted:0,mine:1})},function(){close();toast(t('m_ok'));haptic('success')})}));
+})}
+
 /* ---------- ORDERS ---------- */
 function renderOrders(){var l=allOrders().filter(function(o){return (cat==='all'||o.cat===cat)&&title(o).toLowerCase().indexOf(q)>-1});
   l.sort(function(a,b){return sortBy==='price'?b.p-a.p:sortBy==='soon'?a.days-b.days:(a.mine?-1:b.mine?1:a.age-b.age)});
@@ -450,15 +490,18 @@ function renderOrders(){var l=allOrders().filter(function(o){return (cat==='all'
 
 /* ---------- PROFILE / PASSPORT ---------- */
 function renderProfile(){var b=$('profBody');b.textContent='';
-  var rated=S.rec.filter(function(r){return typeof r.r==='number'}),avg=rated.length?(rated.reduce(function(s,r){return s+r.r},0)/rated.length):0,p=el('div','pass'),h=el('div','ph');h.appendChild(el('span',null,'KFU WORK · '+t('pass_no')));var kp='KP-'+(ONLINE&&ME?String(ME.id).slice(-6):'0001');h.appendChild(el('span',null,'№ '+kp));p.appendChild(h);
-  var m=el('div','pm'),av=el('div','av',(S.name||'?').split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase());m.appendChild(av);var mt=el('div');mt.appendChild(el('h2',null,S.name||'—'));mt.appendChild(el('p',null,ONLINE?(S.bdg.length?S.bdg.map(cname).join(' · ')+' · ':'')+['КФУ Джизак','QFU Jizzax','KFU Jizzakh'][LI[lang]]:['Экономика · 3 курс · КФУ Джизак','Iqtisodiyot · 3-kurs · QFU Jizzax','Economics · Year 3 · KFU Jizzakh'][LI[lang]]));m.appendChild(mt);p.appendChild(m);
+  var rated=S.rec.filter(function(r){return typeof r.r==='number'}),avg=rated.length?(rated.reduce(function(s,r){return s+r.r},0)/rated.length):0,p=el('div','pass'),h=el('div','ph');h.appendChild(el('span',null,'HASHAR · '+t('pass_no')));var kp='KP-'+(ONLINE&&ME?String(ME.id).slice(-6):'0001');h.appendChild(el('span',null,'№ '+kp));p.appendChild(h);
+  var m=el('div','pm'),av=el('div','av',(S.name||'?').split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase());m.appendChild(av);var mt=el('div');mt.appendChild(el('h2',null,S.name||'—'));mt.appendChild(el('p',null,ONLINE?[S.fac,S.course?S.course+' '+t('m_course').toLowerCase():'',S.grp,S.uni].filter(Boolean).join(' · ')||t('study')+': —':['Экономика · 3 курс · КФУ Джизак','Iqtisodiyot · 3-kurs · QFU Jizzax','Economics · Year 3 · KFU Jizzakh'][LI[lang]]));m.appendChild(mt);p.appendChild(m);
   var ps=el('div','ps');[[S.jobs,t('st1')],[avg.toLocaleString(loc(),{minimumFractionDigits:1,maximumFractionDigits:1}),t('st2')],[S.bdg.length,t('st3')]].forEach(function(x){var d=el('div');d.appendChild(el('b',null,String(x[0])));d.appendChild(el('span',null,x[1]));ps.appendChild(d)});p.appendChild(ps);
-  p.appendChild(el('div','mrz','KFU<WORK<<CAREER<PASSPORT<<'+kp.replace('-','')+'<<'+(S.name||'').toUpperCase().replace(/[^A-ZА-ЯЁ]/g,'<')+'<<<<<<<<<<<<'));b.appendChild(p);
+  p.appendChild(el('div','mrz','HASHAR<<CAREER<PASSPORT<<'+kp.replace('-','')+'<<'+(S.name||'').toUpperCase().replace(/[^A-ZА-ЯЁ]/g,'<')+'<<<<<<<<<<<<'));b.appendChild(p);
   var left=Math.max(0,15-S.jobs);if(left){var pr=el('div','card prog'),pp=el('p');pp.appendChild(el('b',null,t('more')+' '+left+' '+t('ord_w')));pp.appendChild(document.createTextNode(' '+t('to_badge')));pr.appendChild(pp);var br=el('div','bar'),bi=el('i');bi.style.width=Math.round(S.jobs/15*100)+'%';br.appendChild(bi);pr.appendChild(br);b.appendChild(pr)}
   b.appendChild(gh(t('badges')));var bg=el('div','badges');S.bdg.forEach(function(c){bg.appendChild(el('span','bdg','✓ '+cname(c)))});b.appendChild(bg);
   b.appendChild(gh(t('my_sk')));var sk=el('div','chips wrap');Object.keys(BASE).forEach(function(c){var x=el('button','chip',cname(c));x.type='button';x.setAttribute('aria-pressed',String(!!S.sk[c]));x.addEventListener('click',function(){var n={};for(var k in S.sk)n[k]=S.sk[k];n[c]=!n[c];act('profile',{skills:Object.keys(n).filter(function(k){return n[k]})},function(){S.sk=n},function(){haptic()})});sk.appendChild(x)});b.appendChild(sk);
   b.appendChild(gh(t('records')));b.appendChild(list(S.rec.slice().reverse().map(function(r){var nm=r.t||(r.o!=null?title(findOrder(r.o)):t('seed')[r.s]),ic=icon(null,false,'✓');ic.style.background='#34c759';return row({icon:ic,t:nm,s:t('chk'),r:'★ '+String(r.r).replace('.',',')})}),''));
   var sh=el('button','ghost',t('share'));sh.type='button';sh.style.background='var(--card)';sh.style.marginBottom='16px';sh.addEventListener('click',function(){var u='https://t.me/KFUhire_bot?start=passport';try{navigator.clipboard.writeText(u).then(function(){toast(t('shared'))},function(){toast(u)})}catch(e){toast(u)}});b.appendChild(sh);
+  b.appendChild(gh(t('study')));var gs=el('div','grp');
+  [['uni','s_uni',40],['fac','s_fac',40],['grp','s_grp',20]].forEach(function(x){var w=el('label','set');w.appendChild(el('span',null,t(x[1])));var i=el('input');i.type='text';i.maxLength=x[2];i.value=S[x[0]]||'';i.addEventListener('change',function(){var v=i.value.trim(),o={};o[x[0]]=v;act('profile',o,function(){S[x[0]]=v})});w.appendChild(i);gs.appendChild(w)});
+  var cw=el('label','set');cw.appendChild(el('span',null,t('s_course')));var cs=el('select');cs.appendChild(el('option',null,'—'));cs.options[0].value='';[1,2,3,4,5,6].forEach(function(n){var o=el('option',null,String(n));o.value=n;cs.appendChild(o)});cs.value=S.course||'';cs.addEventListener('change',function(){var v=cs.value?+cs.value:null;act('profile',{course:v},function(){S.course=v})});cw.appendChild(cs);gs.appendChild(cw);b.appendChild(gs);
   b.appendChild(gh(t('settings')));var g=el('div','grp');
   var s1=el('label','set');s1.appendChild(el('span',null,t('s_name')));var ni=el('input');ni.type='text';ni.maxLength=24;ni.value=S.name;ni.addEventListener('change',function(){var v=ni.value.trim().slice(0,24)||'—';act('profile',{name:v},function(){S.name=v})});s1.appendChild(ni);g.appendChild(s1);
   var s2=el('label','set');s2.appendChild(el('span',null,t('s_lang')));var ls=el('select');[['ru','Русский'],['uz','Oʻzbekcha'],['en','English']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];ls.appendChild(op)});ls.value=lang;ls.addEventListener('change',function(){setLang(ls.value)});s2.appendChild(ls);g.appendChild(s2);
@@ -569,9 +612,10 @@ function openAI(){open(function(s){s.appendChild(el('h3',null,'✦ '+t('ai_t')))
 /* ---------- NAV / ROLE / LANG ---------- */
 function setRole(r){if(ONLINE){if(r==='curator'&&!(ME&&ME.curator))return;S.role=r;render();api('profile',{role:r}).catch(function(){});haptic();return}S.role=r;save();render();haptic()}
 document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){setRole(b.getAttribute('data-role'))})});
-function go(v){view=v;['home','orders','mine','profile'].forEach(function(k){$('v-'+k).hidden=(k!==v)});document.querySelectorAll('.tab').forEach(function(x){if(x.getAttribute('data-tab')===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});scrollTo(0,0);haptic()}
+function go(v){view=v;['home','mats','orders','mine','profile'].forEach(function(k){$('v-'+k).hidden=(k!==v)});document.querySelectorAll('.tab').forEach(function(x){if(x.getAttribute('data-tab')===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});scrollTo(0,0);haptic()}
 document.querySelectorAll('[data-tab]').forEach(function(x){x.addEventListener('click',function(){go(x.getAttribute('data-tab'))})});
 document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){sortBy=b.getAttribute('data-sort');document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render();haptic()})});
+$('mq').addEventListener('input',function(){mq=this.value.trim().toLowerCase();renderMats()});$('addMatBtn').addEventListener('click',openAddMat);
 $('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();renderOrders()});
 $('postBtn').addEventListener('click',function(){openNew()});
 $('langBtn').addEventListener('click',function(){setLang({ru:'uz',uz:'en',en:'ru'}[lang])});
@@ -584,7 +628,7 @@ function render(){
   document.querySelector('.demo-note').textContent=ONLINE?(LOADING?t('loading'):t('live')):t('demo');
   var mk={student:'m_st',client:'m_cl',curator:'m_cu'}[S.role];$('mineTab').textContent=t(mk);$('mineTitle').textContent=t(mk);
   var h=$('homeBody');h.textContent='';({student:homeStudent,client:homeClient,curator:homeCurator})[S.role](h);
-  renderOrders();renderMine();renderProfile();
+  renderMats();renderOrders();renderMine();renderProfile();
   var n=S.role==='student'?Object.keys(S.ap).filter(function(k){return S.ap[k].stage>=0&&S.ap[k].stage<4}).length:S.role==='client'?S.my.filter(function(o){return o.stage===4}).length:queue().length,d=$('mineDot');d.hidden=!n;d.textContent=n;
 }
 var st0=S.lang;if(!st0){st0='ru';try{var lc=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code;if(lc)st0=lc==='uz'?'uz':lc==='ru'?'ru':'en'}catch(e){}}
@@ -606,14 +650,14 @@ function lgLang(){document.querySelectorAll('#lgLang button').forEach(function(b
 document.querySelectorAll('#lgLang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'));lgLang()})});
 $('demoBtn').addEventListener('click',function(){try{sessionStorage.setItem('kw-demo','1')}catch(e){}location.reload()});
 if(NEED_LOGIN){
-  ['home','orders','mine','profile'].forEach(function(k){$('v-'+k).hidden=true});$('v-login').hidden=false;document.body.classList.add('no-tabs');lgLang();
+  ['home','mats','orders','mine','profile'].forEach(function(k){$('v-'+k).hidden=true});$('v-login').hidden=false;document.body.classList.add('no-tabs');lgLang();
   var sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
   sc.setAttribute('data-telegram-login','KFUhire_bot');sc.setAttribute('data-size','large');sc.setAttribute('data-radius','12');sc.setAttribute('data-onauth','onTelegramAuth(user)');sc.setAttribute('data-request-access','write');
   $('tgLogin').appendChild(sc);
 }
 // bot buttons open a specific screen: ?start=new|student|mine|passport
 var START=null;try{var qp=new URLSearchParams(location.search);START=qp.get('start');var ql=qp.get('lang');if(ql&&LI[ql]!=null&&ql!==lang)setLang(ql)}catch(e){}
-function applyStart(){var s=START;START=null;if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='passport'){if(S.role!=='student')setRole('student');go('profile')}}
+function applyStart(){var s=START;START=null;if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='mats')go('mats');else if(s==='passport'){if(S.role!=='student')setRole('student');go('profile')}}
 if(!ONLINE&&!NEED_LOGIN)applyStart();
 if(ONLINE){api('state').then(applyStart,function(){});
   // refresh when the user comes back to the app (e.g. after a bot notification)
