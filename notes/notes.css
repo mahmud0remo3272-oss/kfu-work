@@ -1,0 +1,24 @@
+/* Hashar study notes: readable on a phone, prints cleanly */
+:root{--bg:#fff;--fg:#1c1c1e;--hint:#6b6b70;--line:#e5e5ea;--card:#f4f6f8;--acc:#0a7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--hint:#9a9aa2;--line:#2c2c30;--card:#1c1d20;--acc:#3ccf8e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+.brand{margin:0;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:28px;line-height:1.2;margin:6px 0 4px}
+h2{font-size:20px;margin:32px 0 8px;padding-top:12px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.sub{margin:0 0 12px;color:var(--hint)}
+.note{font-size:14px;color:var(--hint);border-left:3px solid var(--acc);padding:6px 10px;background:var(--card);border-radius:0 8px 8px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+nav a{font-size:14px;color:var(--fg);text-decoration:none;background:var(--card);padding:5px 10px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.box,.ex{background:var(--card);border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex{border-left:3px solid var(--acc)}
+.f{font-family:"Cambria Math",Georgia,serif;white-space:nowrap}
+p.f{font-size:18px;text-align:center;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.ans{display:block;color:var(--hint);font-size:14px}
+.foot{margin-top:36px;color:var(--hint);font-size:14px}
+@media print{nav,.foot{display:none}body{font-size:12pt}}
