@@ -1,0 +1,119 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Программирование на Python — конспект, 1 курс · Hashar</title>
+<link rel="stylesheet" href="notes.css">
+<style>pre{background:var(--card);border-radius:10px;padding:10px 12px;overflow-x:auto;font:14px/1.5 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace;font-size:.92em}</style></head><body><main>
+<p class="brand">Hashar · Материалы</p>
+<h1>Программирование на Python</h1>
+<p class="sub">Конспект для повторения · 1 курс · информационные системы, программная инженерия, автоматизация</p>
+<p class="note">Составлен Hashar с помощью ИИ. Если на парах другой язык (C++, Pascal), идеи те же — меняется синтаксис. Все примеры можно запустить онлайн, например на сайте python.org или в Google Colab.</p>
+<nav><a href="#t1">1. Основы</a><a href="#t2">2. Условия</a><a href="#t3">3. Циклы</a><a href="#t4">4. Строки и списки</a><a href="#t5">5. Словари и множества</a><a href="#t6">6. Функции</a><a href="#t7">7. Файлы и ошибки</a><a href="#q">Задачи</a></nav>
+
+<h2 id="t1">1. Переменные, типы, ввод и вывод</h2>
+<pre>name = input("Как тебя зовут? ")   # input всегда возвращает строку
+age = int(input("Сколько лет? "))  # приводим к целому
+print("Привет,", name, "через год тебе", age + 1)
+print(f"{name}: {age} лет")         # f-строка</pre>
+<table><tr><th>Тип</th><th>Пример</th></tr>
+<tr><td>int</td><td>42</td></tr><tr><td>float</td><td>3.14</td></tr><tr><td>str</td><td>"текст"</td></tr><tr><td>bool</td><td>True / False</td></tr><tr><td>list</td><td>[1, 2, 3]</td></tr><tr><td>dict</td><td>{"a": 1}</td></tr></table>
+<p>Операции: <code>+ - * /</code> (деление всегда даёт float), <code>//</code> — целочисленное деление, <code>%</code> — остаток, <code>**</code> — степень. <code>7 // 2 = 3</code>, <code>7 % 2 = 1</code>, <code>2 ** 10 = 1024</code>.</p>
+
+<h2 id="t2">2. Условия</h2>
+<pre>x = int(input())
+if x > 0:
+    print("положительное")
+elif x == 0:
+    print("ноль")
+else:
+    print("отрицательное")</pre>
+<p>Сравнения: <code>== != &lt; &gt; &lt;= &gt;=</code>. Логика: <code>and or not</code>. Отступ (4 пробела) — часть синтаксиса.</p>
+
+<h2 id="t3">3. Циклы</h2>
+<pre>for i in range(5):        # 0, 1, 2, 3, 4
+    print(i)
+
+for i in range(2, 11, 2): # 2, 4, 6, 8, 10
+    print(i)
+
+n = 10
+while n > 0:
+    n -= 3
+print(n)                  # -2</pre>
+<p><code>break</code> — выйти из цикла, <code>continue</code> — перейти к следующему шагу.</p>
+<div class="ex"><b>Сумма цифр числа:</b>
+<pre>n = 1234
+s = 0
+while n > 0:
+    s += n % 10
+    n //= 10
+print(s)  # 10</pre></div>
+
+<h2 id="t4">4. Строки и списки</h2>
+<pre>s = "Hashar"
+print(len(s), s[0], s[-1], s[1:4])   # 6 H r ash
+print(s.upper(), s.lower(), s.replace("a", "o"))
+words = "один два три".split()      # ['один', 'два', 'три']
+print("-".join(words))              # один-два-три
+
+a = [5, 2, 8]
+a.append(1)          # [5, 2, 8, 1]
+a.sort()             # [1, 2, 5, 8]
+print(sum(a), max(a), min(a), a[::-1])
+squares = [x * x for x in range(5)]  # [0, 1, 4, 9, 16]</pre>
+<p>Строки неизменяемы, списки изменяемы. Срез <code>[начало:конец:шаг]</code>, конец не включается.</p>
+
+<h2 id="t5">5. Словари и множества</h2>
+<pre>phones = {"Азиз": "901", "Нилуфар": "902"}
+phones["Жасур"] = "903"
+for name, ph in phones.items():
+    print(name, ph)
+print(phones.get("Бобур", "нет"))   # нет
+
+text = "мама мыла раму мама"
+count = {}
+for w in text.split():
+    count[w] = count.get(w, 0) + 1
+print(count)  # {'мама': 2, 'мыла': 1, 'раму': 1}
+
+uniq = set([1, 2, 2, 3])   # {1, 2, 3}</pre>
+
+<h2 id="t6">6. Функции</h2>
+<pre>def is_prime(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+print([p for p in range(20) if is_prime(p)])  # [2, 3, 5, 7, 11, 13, 17, 19]
+
+def fact(n):          # рекурсия
+    return 1 if n &lt;= 1 else n * fact(n - 1)
+print(fact(5))        # 120</pre>
+
+<h2 id="t7">7. Файлы и обработка ошибок</h2>
+<pre>with open("data.txt", "w", encoding="utf-8") as f:
+    f.write("строка 1\nстрока 2\n")
+with open("data.txt", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+try:
+    x = int(input())
+    print(10 / x)
+except ValueError:
+    print("Это не число")
+except ZeroDivisionError:
+    print("На ноль делить нельзя")</pre>
+<div class="box"><b>Сложность алгоритмов (O-нотация):</b> поиск в списке — O(n); в словаре или множестве — O(1) в среднем; сортировка <code>sort()</code> — O(n log n); двоичный поиск в отсортированном — O(log n).</div>
+
+<h2 id="q">Задачи для самопроверки</h2>
+<ol>
+<li>Что выведет <code>print(17 // 5, 17 % 5)</code>? <span class="ans">3 2</span></li>
+<li>Что выведет <code>print("python"[1:3])</code>? <span class="ans">yt</span></li>
+<li>Напишите функцию, которая возвращает максимум из списка без <code>max()</code>.</li>
+<li>Посчитайте, сколько раз каждая буква встречается в слове.</li>
+<li>Выведите числа от 1 до 100, кратные 3, но не кратные 5.</li>
+</ol>
+<p class="foot">Нашли ошибку или есть конспект лучше? Добавьте свой во вкладку «Материалы» в Hashar — студенты помогают студентам.</p>
+</main></body></html>
