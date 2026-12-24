@@ -322,6 +322,11 @@ lg_note:['Те же данные, что в боте @KFUhire_bot. Пароль 
 lg_demo:['Посмотреть демо без входа','Kirmasdan demoni koʻrish','Try the demo without logging in'],inst:['📲 Установить приложение','📲 Ilovani oʻrnatish','📲 Install the app'],
 ios:['На iPhone: нажмите «Поделиться» внизу Safari, затем «На экран Домой».','iPhone’da: Safari pastidagi «Ulashish» → «Bosh ekranga».','On iPhone: tap Share in Safari, then “Add to Home Screen”.'],
 apk:['🤖 Скачать APK для Android','🤖 Android uchun APK yuklab olish','🤖 Download APK for Android'],
+del:['Удалить аккаунт','Akkauntni oʻchirish','Delete account'],del_q:['Удалить аккаунт?','Akkaunt oʻchirilsinmi?','Delete your account?'],
+del_1:['Удалятся профиль, конспекты, которыми вы поделились, их кирпичи на стене, отклики, открытые заказы и Паспорт. Вернуть их нельзя.','Profil, siz ulashgan konspektlar, ularning devordagi gʻishtlari, javoblar, ochiq buyurtmalar va Pasport oʻchadi. Ularni qaytarib boʻlmaydi.','Your profile, the notes you shared, their bricks on the wall, applications, open orders and Passport will be deleted. This cannot be undone.'],
+del_2:['Завершённые заказы останутся у второй стороны без вашего имени. Заявка на вывод сохранится до выплаты.','Yakunlangan buyurtmalar ikkinchi tomonda ismingizsiz qoladi. Pul yechish soʻrovi toʻlovgacha saqlanadi.','Finished orders stay with the other side without your name. A withdrawal request is kept until it is paid.'],
+del_3:['Остаток на балансе пропадёт:','Balansdagi qoldiq yoʻqoladi:','You will lose the remaining balance:'],del_go:['Удалить навсегда','Butunlay oʻchirish','Delete forever'],del_no:['Отмена','Bekor qilish','Cancel'],
+del_ok:['Аккаунт удалён','Akkaunt oʻchirildi','Account deleted'],del_ok2:['Если снова откроете Hashar, создастся новый пустой аккаунт.','Hashar’ni yana ochsangiz, yangi boʻsh akkaunt yaratiladi.','If you open Hashar again, a new empty account will be created.'],
 logout:['Выйти из аккаунта','Akkauntdan chiqish','Log out'],login_s:['Войти через Telegram','Telegram orqali kirish','Log in with Telegram'],
 paid:['Оплата получена','Toʻlov olindi','Payment received'],pend:['Заявка на вывод · в обработке','Yechish soʻrovi · koʻrib chiqilmoqda','Withdrawal · processing'],
 lost:['Клиент выбрал другого исполнителя','Mijoz boshqa ijrochini tanladi','The client picked someone else'],wait_pick:['Ждём, когда клиент выберет исполнителя','Mijoz ijrochini tanlashini kutamiz','Waiting for the client to pick'],
@@ -399,12 +404,12 @@ var NEED_LOGIN=!INTG&&!LOGIN&&!DEMO&&location.protocol==='https:';
 function authHeader(){return INTG?{'x-init-data':tg.initData}:{'x-tg-login':LOGIN.replace(/[^\x20-\x7e]/g,function(c){return '\\u'+('000'+c.charCodeAt(0).toString(16)).slice(-4)})}}
 window.onTelegramAuth=function(u){try{localStorage.setItem('kw-login',JSON.stringify(u));sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()};
 function logout(){try{localStorage.removeItem('kw-login');sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()}
-var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажите предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа',many_reports:'Не больше 10 сообщений в день'},
- uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq',mat_title:'Nomi juda qisqa',mat_subj:'Fanni yozing',mat_url:'https:// bilan boshlanadigan havola kerak',forbidden:'Ruxsat yoʻq',many_reports:'Kuniga 10 tadan koʻp emas'},
- en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server',mat_title:'Title is too short',mat_subj:'Enter the subject',mat_url:'A link starting with https:// is required',forbidden:'Not allowed',many_reports:'Up to 10 reports a day'}};
+var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажите предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа',many_reports:'Не больше 10 сообщений в день',del_orders:'Сначала завершите активные заказы',del_balance:'Сначала выведите деньги с баланса',del_curator:'Аккаунт куратора удаляется вручную'},
+ uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq',mat_title:'Nomi juda qisqa',mat_subj:'Fanni yozing',mat_url:'https:// bilan boshlanadigan havola kerak',forbidden:'Ruxsat yoʻq',many_reports:'Kuniga 10 tadan koʻp emas',del_orders:'Avval faol buyurtmalarni yakunlang',del_balance:'Avval balansdagi pulni yeching',del_curator:'Kurator akkaunti qoʻlda oʻchiriladi'},
+ en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server',mat_title:'Title is too short',mat_subj:'Enter the subject',mat_url:'A link starting with https:// is required',forbidden:'Not allowed',many_reports:'Up to 10 reports a day',del_orders:'Finish your active orders first',del_balance:'Withdraw your balance first',del_curator:'A curator account is removed by hand'}};
 function api(action,body){var h=authHeader();h['content-type']='application/json';return fetch(API+'/api/'+action,{method:'POST',headers:h,body:JSON.stringify(body||{})})
   .then(function(r){return r.json().then(function(j){if(!r.ok){if(r.status===401&&LOGIN)logout();throw new Error(j.error||'server')}return j})})
-  .then(function(s){fromServer(s);return s},function(e){var m=ERR[lang][e.message]||ERR[lang].net;toast(m);haptic('error');throw e})}
+  .then(function(s){if(!s.deleted)fromServer(s);return s},function(e){var m=ERR[lang][e.message]||ERR[lang].net;toast(m);haptic('error');throw e})}
 // run an action on the server when online, locally otherwise; then call after()
 function act(action,body,local,after){if(ONLINE){api(action,body).then(function(){after&&after()},function(){});return}local();save();render();after&&after()}
 function fromServer(s){var me=s.me;ME=me;LOADING=false;S.name=me.name;S.role=me.role;S.bal=me.bal;S.sk={};me.skills.forEach(function(c){S.sk[c]=true});
@@ -412,7 +417,7 @@ function fromServer(s){var me=s.me;ME=me;LOADING=false;S.name=me.name;S.role=me.
   ORDERS=s.open.map(function(o){return {id:o.id,cat:o.cat,p:o.price,days:o.days,r:o.r,age:age(o.created),title:o.title,desc:o.descr}});
   S.ap={};AP_ORD={};s.myApps.forEach(function(o){AP_ORD[o.id]={id:o.id,cat:o.cat,p:o.price,days:o.days,r:0,age:age(o.created),title:o.title,desc:o.descr};
     S.ap[o.id]={stage:o.worker_id===me.id?Math.min(o.stage,4):o.stage===0?0:-1,msg:o.msg}});
-  S.my=s.myOrders.map(function(o){return {id:o.id,mine:true,cat:o.cat,p:o.price,days:o.days,r:0,age:age(o.created),title:o.title,desc:o.descr,stage:o.stage,who:o.worker_name,redo:!!o.redo,rating:o.rating,
+  S.my=s.myOrders.map(function(o){return {id:o.id,mine:true,cat:o.cat,p:o.price,days:o.days,r:0,age:age(o.created),title:o.title,desc:o.descr,stage:o.stage,who:o.worker_name||(o.stage?'—':null),redo:!!o.redo,rating:o.rating,
     apps:s.applicants.filter(function(a){return a.order_id===o.id})}});
   S.hist=s.hist.map(function(h){return {k:h.kind,a:h.amount,o:h.order_id,t:h.title,m:h.method,pend:h.status==='pending',ts:h.ts}});
   S.rec=s.records.map(function(r){return {t:r.title,r:r.rating||'—'}});S.bdg=s.badges;S.jobs=s.records.length;S.cu=s.cu;S.fund=s.fund;
@@ -512,6 +517,12 @@ function openMat(m){open(function(s){s.appendChild(el('h3',null,m.title));var mt
   if(ONLINE&&ME&&ME.curator&&!noteOf(m))s.appendChild(ghostBtn(t(m.ok?'m_wall0':'m_wall1'),function(){act('wallmat',{mat_id:m.id},function(){},function(){close();haptic('success')})}));
   if(m.mine||(ME&&ME.curator)){var d=ghostBtn(t('m_del'),function(){act('delmat',{mat_id:m.id},function(){MATS=MATS.filter(function(x){return x!==m})},close)});d.style.color='#ff3b30';s.appendChild(d)}
 })}
+function openDelete(){open(function(s){s.appendChild(el('h3',null,t('del_q')));s.appendChild(el('p',null,t('del_1')));s.appendChild(el('p',null,t('del_2')));if(S.bal>0&&S.bal<10000)s.appendChild(el('p',null,t('del_3')+' '+fmt(S.bal)+' '+t('sum')));
+  var go=mainBtn(t('del_go'),function(){go.disabled=true;api('delme',{confirm:true}).then(function(){
+    try{['kw-login','kw-pref','kw-v2','hashar-app-prog'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    // nothing on this screen may call the server again: any call would create a new account
+    var d=el('div');d.style.cssText='min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px';d.setAttribute('role','status');d.appendChild(el('h3',null,t('del_ok')));d.appendChild(el('p',null,t('del_ok2')));document.body.textContent='';document.body.appendChild(d)},function(){go.disabled=false})});
+  go.style.background='#c62828';go.style.color='#fff';s.appendChild(go);s.appendChild(ghostBtn(t('del_no'),close))})}
 function openAddMat(prog){prog=typeof prog==='string'?prog:PROG;open(function(s){s.appendChild(el('h3',null,t('mat_add').replace('+ ','')));
   function fld(lbl,ph,max){var w=el('label','set');w.style.display='block';w.appendChild(el('span',null,lbl));var i=el('input');i.type='text';i.maxLength=max;i.placeholder=ph||'';i.style.width='100%';i.style.marginTop='6px';w.appendChild(i);s.appendChild(w);return i}
   var ti=fld(t('m_title'),t('m_title_ph'),80),su=fld(t('m_subj'),'',40),ur=fld(t('m_url'),'https://',300);ur.type='url';
@@ -553,7 +564,7 @@ function renderProfile(){var b=$('profBody');b.textContent='';
   [['s_bot','https://t.me/KFUhire_bot'],['s_site','https://mahmud0remo3272-oss.github.io/kfu-work/']].forEach(function(x){var s=el('div','set'),l=el('button','lnk',t(x[0]));l.type='button';l.addEventListener('click',function(){openLink(x[1])});s.appendChild(l);g.appendChild(s)});
   if(DEFERRED){var si=el('div','set'),ib=el('button','lnk',t('inst'));ib.type='button';ib.addEventListener('click',doInstall);si.appendChild(ib);g.appendChild(si)}
   if(LOGIN||(!INTG&&!ONLINE)){var so=el('div','set'),ob=el('button','lnk'+(LOGIN?' red':''),t(LOGIN?'logout':'login_s'));ob.type='button';ob.addEventListener('click',logout);so.appendChild(ob);g.appendChild(so)}
-  if(ONLINE){b.appendChild(g);return}
+  if(ONLINE){if(!ME||!ME.curator){var sd=el('div','set'),db=el('button','lnk red',t('del'));db.type='button';db.addEventListener('click',openDelete);sd.appendChild(db);g.appendChild(sd)}b.appendChild(g);return}
   var s5=el('div','set'),rb=el('button','lnk red',t('s_reset'));rb.type='button';var armed=false;rb.addEventListener('click',function(){if(!armed){armed=true;rb.textContent=t('reset_q');return}var l=lang;S=fresh();S.lang=l;save();theme();render();toast(t('reset_ok'))});s5.appendChild(rb);g.appendChild(s5);
   b.appendChild(g);
 }
