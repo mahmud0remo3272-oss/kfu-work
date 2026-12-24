@@ -1,24 +1,99 @@
-/* Hashar study notes: readable on a phone, prints cleanly */
-:root{--bg:#fff;--fg:#1c1c1e;--hint:#6b6b70;--line:#e5e5ea;--card:#f4f6f8;--acc:#0a7d4f}
-@media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--hint:#9a9aa2;--line:#2c2c30;--card:#1c1d20;--acc:#3ccf8e}}
+/* Hashar notes. Idea: a hashar is neighbours building together, so every note is a glazed brick in a shared wall.
+   Colour = field of knowledge (--c). Empty brick = note still missing. */
+:root{--bg:#f7f9fb;--fg:#17202b;--hint:#566273;--line:#d9e0e8;--card:#fff;--tint:9%;--c:#1d5f8a;--link:#17639a;
+  --med:#0b6b6f;--eco:#85560a;--it:#2b4fae;--earth:#75452f;--hum:#97305c;--gen:#48566b}
+@media (prefers-color-scheme:dark){:root{--bg:#11161d;--fg:#e8edf3;--hint:#9fabba;--line:#2a333f;--card:#1a212b;--tint:26%;--link:#79bdf0;color-scheme:dark}}
+.med{--c:var(--med)}.eco{--c:var(--eco)}.it{--c:var(--it)}.earth{--c:var(--earth)}.hum{--c:var(--hum)}.gen{--c:var(--gen)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
-.brand{margin:0;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-h1{font-size:28px;line-height:1.2;margin:6px 0 4px}
-h2{font-size:20px;margin:32px 0 8px;padding-top:12px;border-top:1px solid var(--line);scroll-margin-top:12px}
-.sub{margin:0 0 12px;color:var(--hint)}
-.note{font-size:14px;color:var(--hint);border-left:3px solid var(--acc);padding:6px 10px;background:var(--card);border-radius:0 8px 8px 0}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
-nav a{font-size:14px;color:var(--fg);text-decoration:none;background:var(--card);padding:5px 10px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
-ul,ol{padding-left:22px}li{margin:4px 0}
-.box,.ex{background:var(--card);border-radius:10px;padding:10px 14px;margin:12px 0}
-.ex{border-left:3px solid var(--acc)}
-.f{font-family:"Cambria Math",Georgia,serif}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+::selection{background:var(--c);color:#fff}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:4px}
+main,.in{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2{text-wrap:balance;letter-spacing:-.02em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.brand,.back{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;text-decoration:none;min-height:44px;margin:0}
+footer{margin-top:32px;padding:14px 0 32px;border-top:1px solid var(--line);color:var(--hint);font-size:14px}
+footer p{margin:0 0 8px}
+
+/* ---- index: the wall ---- */
+.index main{padding-top:10px}
+.index .brand{font-size:18px;font-weight:800;color:var(--it)}
+.index h1{font-size:30px;line-height:1.12;font-weight:800;margin:4px 0 6px}
+.lead{margin:0 0 14px;max-width:46ch;color:var(--hint)}
+.find{display:flex;gap:8px;margin-bottom:16px}
+.find select{display:none}
+.find input,.find select{flex:1 1 0;min-width:0;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;caret-color:var(--it)}
+.find input::placeholder{color:var(--hint);opacity:1}
+.pick{display:flex;flex-wrap:wrap;gap:2px 16px;margin:8px 0 14px}
+.pick a{display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:600;color:var(--hint);text-decoration:none;border-bottom:3px solid transparent}
+.pick a:hover{color:var(--fg)}
+.pick a[aria-current]{color:var(--fg);border-color:var(--it)}
+@media (max-width:639px){.js .find select{display:block;font-weight:600}.js .pick{display:none}}
+.wall{margin-bottom:24px}
+.wall h2{font-size:20px;line-height:1.25;margin:0;font-weight:800}
+.hint{margin:2px 0 10px;color:var(--hint);font-size:14px}
+.wall ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.wall li{flex:1 1 auto;max-width:100%;display:flex}
+.b{flex:1;display:flex;align-items:center;min-height:46px;padding:6px 12px;border-radius:4px;background:var(--g,var(--c));color:#fff;font-weight:650;font-size:15px;line-height:1.25;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.22),inset 0 -2px 0 rgb(0 0 0/.18);transition:filter .15s,transform .15s}
+/* no two hand-fired bricks have quite the same glaze */
+.wall li:nth-child(3n+2) .b:not(.gap){--g:color-mix(in srgb,var(--c) 87%,#000)}
+.wall li:nth-child(5n+3) .b:not(.gap){--g:color-mix(in srgb,var(--c) 94%,#fff)}
+.b:hover{filter:brightness(1.12)}
+.b:active{transform:translateY(1px)}
+.b.gap{background:none;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--hint) 60%,transparent);color:var(--hint);font-weight:500}
+.b.gap:hover{color:var(--fg);border-color:var(--fg)}
+.later{margin:10px 0 0;font-size:14px;color:var(--hint)}
+.none{margin:0}
+.wall .key{margin-top:14px;gap:4px 14px;font-size:13px;color:var(--hint)}
+.wall .key li{flex:none;align-items:center;gap:6px}
+.key li::before{content:"";width:16px;height:9px;border-radius:2px;background:var(--c)}
+@media (prefers-reduced-motion:no-preference){
+  .lay li{animation:lay .34s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*14ms)}
+  @keyframes lay{from{transform:translateY(-14px);opacity:.25}}
+}
+
+/* ---- a note ---- */
+.top{background-color:var(--c);color:#fff;padding:4px 0 16px;
+  background-image:linear-gradient(rgb(255 255 255/.07) 2px,transparent 2px),linear-gradient(90deg,rgb(255 255 255/.07) 2px,transparent 2px),linear-gradient(90deg,rgb(255 255 255/.07) 2px,transparent 2px);
+  background-size:100% 28px,84px 56px,84px 56px;background-position:0 0,0 0,42px 28px;background-repeat:repeat}
+.top .brand{color:#fff}
+.top h1{font-size:28px;line-height:1.15;font-weight:800;margin:4px 0 6px;overflow-wrap:break-word}
+.who,.meta{margin:0;font-size:14px;color:color-mix(in srgb,var(--c) 12%,#fff)}
+.note-page .top p{margin:0 0 2px}
+.who::first-letter{text-transform:uppercase}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc div{max-width:720px;margin:0 auto;padding:0 16px;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;position:relative;scroll-behavior:smooth}
+.toc div::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:flex;align-items:center;min-height:46px;font-size:14px;font-weight:600;color:var(--hint);text-decoration:none;border-bottom:3px solid transparent}
+.toc a[aria-current]{color:var(--fg);border-color:var(--c)}
+.note-page section{padding-top:24px}
+.note-page h2{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.25;font-weight:800;margin:0 0 8px}
+.n{flex:none;min-width:34px;height:24px;border-radius:4px;background:var(--c);color:#fff;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.note-page p{margin:8px 0}
+.note-page ul,.note-page ol{margin:8px 0;padding-left:20px}.note-page li{margin:5px 0}
+.note-page li::marker{color:var(--hint)}
+.box,.ex{border-radius:6px;padding:11px 14px;margin:12px 0;overflow-wrap:break-word}
+.box{background:color-mix(in srgb,var(--c) var(--tint),var(--card))}
+.ex{background:var(--card);border:1px solid var(--line)}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif}
 p.f{font-size:18px;text-align:center;margin:10px 0}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:var(--card)}
-.ans{display:block;color:var(--hint);font-size:14px}
-.foot{margin-top:36px;color:var(--hint);font-size:14px}
-@media print{nav,.foot{display:none}body{font-size:12pt}}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{padding:7px 14px 7px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--hint);font-weight:700;border-bottom:2px solid var(--c)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;overflow-x:auto;font:14px/1.5 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em}pre code{font-size:1em}
+.quiz ol{list-style:none;padding:0;margin:0}
+.quiz li{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.quiz li:has(details){padding:0}
+.quiz li:last-child{border:0}
+summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px;padding:9px 0;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--hint);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}
+.note-page .ans{margin:0 0 11px;padding:8px 13px;border-radius:4px;background:var(--c);color:#fff;font-weight:600}
+@media (min-width:640px){.index h1{font-size:38px}.top h1{font-size:36px}.index main{padding-top:20px}}
+@media print{.toc,footer,.brand{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}

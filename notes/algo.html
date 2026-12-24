@@ -1,17 +1,19 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Алгоритмы и структуры данных — конспект, 1 курс · Hashar</title>
-<link rel="stylesheet" href="notes.css">
-<style>pre{background:var(--card);border-radius:10px;padding:10px 12px;overflow-x:auto;font:14px/1.5 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace;font-size:.92em}table{display:block;overflow-x:auto}</style></head><body><main>
-<p class="brand"><a href="index.html">Hashar · Материалы</a></p>
+<title>Алгоритмы и структуры данных — конспект, 1 курс · Hashar</title><meta name="description" content="Алгоритмы и структуры данных: короткий конспект для повторения, 1 курс КФУ Джизак">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=5"><script src="notes.js?v=5" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path fill="currentColor" d="M1 0h11v6H1zM14 0h11v6H14zM0 7h6v6H0zM8 7h10v6H8zM20 7h6v6h-6zM1 14h11v6H1zM14 14h11v6H14z"/></svg><span>Все конспекты</span></a>
 <h1>Алгоритмы и структуры данных</h1>
-<p class="sub">Конспект для повторения · 1 курс · информационные системы и технологии</p>
-<p class="note">Предмет есть в учебном плане КФУ Джизак. Сам конспект составлен Hashar с помощью ИИ, программа вашего преподавателя может отличаться: сверяйтесь с лекциями.</p>
-<nav><a href="#t1">1. Сложность (O-нотация)</a><a href="#t2">2. Базовые структуры данных</a><a href="#t3">3. Поиск</a><a href="#t4">4. Сортировки</a><a href="#t5">5. Деревья и графы</a><a href="#t6">6. Приёмы</a><a href="#q">Проверь себя</a></nav>
-<h2 id="t1">1. Сложность (O-нотация)</h2>
-<table><tr><th>Сложность</th><th>Название</th><th>Пример</th></tr><tr><td>O(1)</td><td>константная</td><td>взять элемент массива по индексу</td></tr><tr><td>O(log n)</td><td>логарифмическая</td><td>двоичный поиск</td></tr><tr><td>O(n)</td><td>линейная</td><td>поиск максимума</td></tr><tr><td>O(n log n)</td><td></td><td>сортировка слиянием</td></tr><tr><td>O(n²)</td><td>квадратичная</td><td>сортировка пузырьком</td></tr><tr><td>O(2ⁿ)</td><td>экспоненциальная</td><td>перебор всех подмножеств</td></tr></table><ul><li>Константы и младшие члены отбрасываем: 3n² + 5n + 7 = O(n²).</li><li>Два цикла подряд — O(n), вложенные — O(n²).</li></ul>
-<h2 id="t2">2. Базовые структуры данных</h2>
-<table><tr><th>Структура</th><th>Идея</th><th>Операции</th></tr><tr><td>Массив</td><td>элементы подряд в памяти</td><td>доступ O(1), вставка в середину O(n)</td></tr><tr><td>Связный список</td><td>узел хранит ссылку на следующий</td><td>вставка по известному месту O(1), поиск O(n)</td></tr><tr><td>Стек (LIFO)</td><td>последним пришёл — первым вышел</td><td>push, pop — O(1)</td></tr><tr><td>Очередь (FIFO)</td><td>первым пришёл — первым вышел</td><td>добавить, взять — O(1)</td></tr><tr><td>Хеш-таблица</td><td>ключ → индекс через хеш-функцию</td><td>поиск и вставка O(1) в среднем, O(n) в худшем</td></tr><tr><td>Двоичное дерево поиска</td><td>слева меньше, справа больше</td><td>O(log n), если сбалансировано; иначе до O(n)</td></tr><tr><td>Куча (heap)</td><td>родитель не меньше детей (max-heap)</td><td>максимум O(1), вставка и удаление O(log n)</td></tr></table>
-<h2 id="t3">3. Поиск</h2>
+<p class="who">информационные системы и технологии</p>
+<p class="meta">6 тем · около 3 мин · вопросы с ответами</p></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Сложность (O-нотация)</a><a href="#t2">Базовые структуры данных</a><a href="#t3">Поиск</a><a href="#t4">Сортировки</a><a href="#t5">Деревья и графы</a><a href="#t6">Приёмы</a><a href="#q">Проверь себя</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Сложность (O-нотация)</h2>
+<table><tr><th>Сложность</th><th>Название</th><th>Пример</th></tr><tr><td>O(1)</td><td>константная</td><td>взять элемент массива по индексу</td></tr><tr><td>O(log n)</td><td>логарифмическая</td><td>двоичный поиск</td></tr><tr><td>O(n)</td><td>линейная</td><td>поиск максимума</td></tr><tr><td>O(n log n)</td><td></td><td>сортировка слиянием</td></tr><tr><td>O(n²)</td><td>квадратичная</td><td>сортировка пузырьком</td></tr><tr><td>O(2ⁿ)</td><td>экспоненциальная</td><td>перебор всех подмножеств</td></tr></table><ul><li>Константы и младшие члены отбрасываем: 3n² + 5n + 7 = O(n²).</li><li>Два цикла подряд — O(n), вложенные — O(n²).</li></ul></section>
+<section id="t2"><h2><span class="n">2</span>Базовые структуры данных</h2>
+<table><tr><th>Структура</th><th>Идея</th><th>Операции</th></tr><tr><td>Массив</td><td>элементы подряд в памяти</td><td>доступ O(1), вставка в середину O(n)</td></tr><tr><td>Связный список</td><td>узел хранит ссылку на следующий</td><td>вставка по известному месту O(1), поиск O(n)</td></tr><tr><td>Стек (LIFO)</td><td>последним пришёл — первым вышел</td><td>push, pop — O(1)</td></tr><tr><td>Очередь (FIFO)</td><td>первым пришёл — первым вышел</td><td>добавить, взять — O(1)</td></tr><tr><td>Хеш-таблица</td><td>ключ → индекс через хеш-функцию</td><td>поиск и вставка O(1) в среднем, O(n) в худшем</td></tr><tr><td>Двоичное дерево поиска</td><td>слева меньше, справа больше</td><td>O(log n), если сбалансировано; иначе до O(n)</td></tr><tr><td>Куча (heap)</td><td>родитель не меньше детей (max-heap)</td><td>максимум O(1), вставка и удаление O(log n)</td></tr></table></section>
+<section id="t3"><h2><span class="n">3</span>Поиск</h2>
 <p><b>Двоичный поиск</b> работает только в отсортированном массиве:</p><pre>int binSearch(const vector&lt;int>&amp; a, int x) {
     int l = 0, r = a.size() - 1;
     while (l &lt;= r) {
@@ -21,21 +23,23 @@
         else r = m - 1;
     }
     return -1;
-}</pre><div class="ex">В массиве из 1000 элементов нужно не больше <b>10</b> сравнений с серединой: 2¹⁰ = 1024.</div>
-<h2 id="t4">4. Сортировки</h2>
+}</pre><div class="ex">В массиве из 1000 элементов нужно не больше <b>10</b> сравнений с серединой: 2¹⁰ = 1024.</div></section>
+<section id="t4"><h2><span class="n">4</span>Сортировки</h2>
 <table><tr><th>Сортировка</th><th>В среднем</th><th>В худшем</th><th>Память</th><th>Устойчива</th></tr><tr><td>Пузырьком</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>да</td></tr><tr><td>Вставками</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>да</td></tr><tr><td>Выбором</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>обычно нет</td></tr><tr><td>Слиянием</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>да</td></tr><tr><td>Быстрая</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>нет</td></tr><tr><td>Пирамидальная</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>нет</td></tr></table><ul><li><b>Устойчивая</b> сортировка сохраняет порядок равных элементов.</li><li>Сортировка вставками хороша на почти отсортированных данных: O(n) в лучшем случае.</li></ul><pre>for (int i = 0; i &lt; n - 1; i++)          // пузырёк
     for (int j = 0; j &lt; n - 1 - i; j++)
-        if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);</pre>
-<h2 id="t5">5. Деревья и графы</h2>
-<ul><li>Обходы двоичного дерева: прямой (корень–лево–право), <b>симметричный</b> (лево–корень–право, у дерева поиска даёт отсортированный порядок), обратный (лево–право–корень).</li><li><b>BFS</b> (в ширину) использует очередь и находит кратчайший путь по числу рёбер. <b>DFS</b> (в глубину) — стек или рекурсию. Оба O(V + E).</li><li><b>Дейкстра</b> — кратчайшие пути при неотрицательных весах. <b>Краскал, Прим</b> — минимальное остовное дерево.</li></ul>
-<h2 id="t6">6. Приёмы</h2>
-<ul><li><b>Рекурсия:</b> нужны базовый случай и шаг, который к нему приближает.</li><li><b>Разделяй и властвуй:</b> разбить, решить, объединить (сортировка слиянием).</li><li><b>Жадный алгоритм:</b> на каждом шаге лучший локальный выбор; не всегда даёт оптимум.</li><li><b>Динамическое программирование:</b> запоминать ответы подзадач. Числа Фибоначчи: наивная рекурсия — экспонента, с запоминанием — O(n).</li></ul>
-<h2 id="q">Проверь себя</h2>
-<ol><li>Какая структура работает по принципу LIFO? <span class="ans">стек</span></li>
-<li>Сложность двоичного поиска? <span class="ans">O(log n)</span></li>
-<li>Какой обход дерева поиска даёт отсортированный порядок? <span class="ans">симметричный (лево–корень–право)</span></li>
-<li>Худший случай быстрой сортировки? <span class="ans">O(n²)</span></li>
-<li>Какая структура нужна для BFS? <span class="ans">очередь</span></li>
-<li>Упростите O(2n² + 100n) <span class="ans">O(n²)</span></li></ol>
-<p class="foot">Нашли ошибку или есть конспект лучше? Добавьте свой во вкладку «Материалы» в Hashar — студенты помогают студентам.</p>
+        if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);</pre></section>
+<section id="t5"><h2><span class="n">5</span>Деревья и графы</h2>
+<ul><li>Обходы двоичного дерева: прямой (корень–лево–право), <b>симметричный</b> (лево–корень–право, у дерева поиска даёт отсортированный порядок), обратный (лево–право–корень).</li><li><b>BFS</b> (в ширину) использует очередь и находит кратчайший путь по числу рёбер. <b>DFS</b> (в глубину) — стек или рекурсию. Оба O(V + E).</li><li><b>Дейкстра</b> — кратчайшие пути при неотрицательных весах. <b>Краскал, Прим</b> — минимальное остовное дерево.</li></ul></section>
+<section id="t6"><h2><span class="n">6</span>Приёмы</h2>
+<ul><li><b>Рекурсия:</b> нужны базовый случай и шаг, который к нему приближает.</li><li><b>Разделяй и властвуй:</b> разбить, решить, объединить (сортировка слиянием).</li><li><b>Жадный алгоритм:</b> на каждом шаге лучший локальный выбор; не всегда даёт оптимум.</li><li><b>Динамическое программирование:</b> запоминать ответы подзадач. Числа Фибоначчи: наивная рекурсия — экспонента, с запоминанием — O(n).</li></ul></section>
+<section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
+<ol><li><details><summary><span>Какая структура работает по принципу LIFO?</span></summary><p class="ans">стек</p></details></li>
+<li><details><summary><span>Сложность двоичного поиска?</span></summary><p class="ans">O(log n)</p></details></li>
+<li><details><summary><span>Какой обход дерева поиска даёт отсортированный порядок?</span></summary><p class="ans">симметричный (лево–корень–право)</p></details></li>
+<li><details><summary><span>Худший случай быстрой сортировки?</span></summary><p class="ans">O(n²)</p></details></li>
+<li><details><summary><span>Какая структура нужна для BFS?</span></summary><p class="ans">очередь</p></details></li>
+<li><details><summary><span>Упростите O(2n² + 100n)</span></summary><p class="ans">O(n²)</p></details></li></ol></section>
+<footer><p>Конспект составлен Hashar с помощью ИИ, преподаватели его не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p>Нашли ошибку или есть конспект лучше? <a href="https://mahmud0remo3272-oss.github.io/kfu-work/app/">Добавьте свой в Hashar</a>, вкладка «Материалы».</p>
+<p><a class="back" href="./"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path fill="currentColor" d="M1 0h11v6H1zM14 0h11v6H14zM0 7h6v6H0zM8 7h10v6H8zM20 7h6v6h-6zM1 14h11v6H1zM14 14h11v6H14z"/></svg><span>Ко всем конспектам</span></a></p></footer>
 </main></body></html>

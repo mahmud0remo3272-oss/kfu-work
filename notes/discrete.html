@@ -1,13 +1,15 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Дискретная математика — конспект, 1 курс · Hashar</title>
-<link rel="stylesheet" href="notes.css"></head><body><main>
-<p class="brand">Hashar · Материалы</p>
+<title>Дискретная математика — конспект, 1 курс · Hashar</title><meta name="description" content="Дискретная математика: короткий конспект для повторения, 1 курс КФУ Джизак">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=5"><script src="notes.js?v=5" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path fill="currentColor" d="M1 0h11v6H1zM14 0h11v6H14zM0 7h6v6H0zM8 7h10v6H8zM20 7h6v6h-6zM1 14h11v6H1zM14 14h11v6H14z"/></svg><span>Все конспекты</span></a>
 <h1>Дискретная математика</h1>
-<p class="sub">Конспект для повторения · 1 курс · информационные системы, программная инженерия</p>
-<p class="note">Составлен Hashar с помощью ИИ по стандартной программе курса. Сверяйтесь с лекциями своего преподавателя.</p>
-<nav><a href="#t1">1. Множества</a><a href="#t2">2. Логика</a><a href="#t3">3. Комбинаторика</a><a href="#t4">4. Отношения</a><a href="#t5">5. Графы</a><a href="#q">Задачи</a></nav>
-
-<h2 id="t1">1. Множества</h2>
+<p class="who">информационные системы, программная инженерия</p>
+<p class="meta">5 тем · около 4 мин · вопросы с ответами</p></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Множества</a><a href="#t2">Логика высказываний</a><a href="#t3">Комбинаторика</a><a href="#t4">Отношения и функции</a><a href="#t5">Графы</a><a href="#q">Проверь себя</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Множества</h2>
 <table><tr><th>Операция</th><th>Обозначение</th><th>Что даёт</th></tr>
 <tr><td>Объединение</td><td>A ∪ B</td><td>элементы, которые есть хотя бы в одном</td></tr>
 <tr><td>Пересечение</td><td>A ∩ B</td><td>элементы, которые есть в обоих</td></tr>
@@ -20,9 +22,8 @@
 <li><b>Формула включений-исключений:</b> <span class="f">|A ∪ B| = |A| + |B| − |A ∩ B|</span>.</li>
 <li>Число подмножеств множества из n элементов: <b>2<sup>n</sup></b>.</li>
 </ul>
-<div class="ex"><b>Пример.</b> В группе 25 человек: 15 знают английский, 12 — русский, 5 — оба. Хотя бы один язык знают 15 + 12 − 5 = <b>22</b>, ни одного — <b>3</b>.</div>
-
-<h2 id="t2">2. Логика высказываний</h2>
+<div class="ex"><b>Пример.</b> В группе 25 человек: 15 знают английский, 12 — русский, 5 — оба. Хотя бы один язык знают 15 + 12 − 5 = <b>22</b>, ни одного — <b>3</b>.</div></section>
+<section id="t2"><h2><span class="n">2</span>Логика высказываний</h2>
 <table><tr><th>A</th><th>B</th><th>¬A</th><th>A ∧ B</th><th>A ∨ B</th><th>A → B</th><th>A ↔ B</th><th>A ⊕ B</th></tr>
 <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
 <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
@@ -33,9 +34,8 @@
 <li><b>Тавтология</b> — всегда истинна, <b>противоречие</b> — всегда ложна.</li>
 <li><b>ДНФ</b> — дизъюнкция конъюнкций (строится по строкам, где функция = 1); <b>КНФ</b> — конъюнкция дизъюнкций (по строкам, где = 0). СДНФ и СКНФ — совершенные формы, в каждой скобке все переменные.</li>
 <li>Кванторы: ∀ — «для всех», ∃ — «существует». ¬∀x P(x) ≡ ∃x ¬P(x).</li>
-</ul>
-
-<h2 id="t3">3. Комбинаторика</h2>
+</ul></section>
+<section id="t3"><h2><span class="n">3</span>Комбинаторика</h2>
 <table><tr><th>Что считаем</th><th>Формула</th></tr>
 <tr><td>Перестановки n элементов</td><td>P<sub>n</sub> = n!</td></tr>
 <tr><td>Размещения (порядок важен)</td><td>A<sub>n</sub><sup>k</sup> = n! / (n − k)!</td></tr>
@@ -46,16 +46,14 @@
 <li><b>Правило суммы:</b> «или» — складываем; <b>правило произведения:</b> «и» — умножаем.</li>
 <li><b>Бином Ньютона:</b> <span class="f">(a + b)<sup>n</sup> = Σ C<sub>n</sub><sup>k</sup> a<sup>n−k</sup> b<sup>k</sup></span>; коэффициенты — треугольник Паскаля.</li>
 </ul>
-<div class="ex"><b>Примеры.</b> Выбрать старосту и заместителя из 20: A = 20·19 = <b>380</b>. Выбрать 3 дежурных из 20: C = 20·19·18/6 = <b>1140</b>. Пароль из 4 цифр: 10<sup>4</sup> = <b>10 000</b>.</div>
-
-<h2 id="t4">4. Отношения и функции</h2>
+<div class="ex"><b>Примеры.</b> Выбрать старосту и заместителя из 20: A = 20·19 = <b>380</b>. Выбрать 3 дежурных из 20: C = 20·19·18/6 = <b>1140</b>. Пароль из 4 цифр: 10<sup>4</sup> = <b>10 000</b>.</div></section>
+<section id="t4"><h2><span class="n">4</span>Отношения и функции</h2>
 <ul>
 <li>Бинарное отношение на A — подмножество A × A. Свойства: <b>рефлексивность</b> (aRa), <b>симметричность</b> (aRb → bRa), <b>антисимметричность</b>, <b>транзитивность</b> (aRb и bRc → aRc).</li>
 <li><b>Отношение эквивалентности</b> — рефлексивное, симметричное, транзитивное (разбивает множество на классы). <b>Частичный порядок</b> — рефлексивное, антисимметричное, транзитивное (≤, «делит»).</li>
 <li>Функция: <b>инъекция</b> (разные → разные), <b>сюръекция</b> (покрывает всё множество значений), <b>биекция</b> (и то, и другое — есть обратная).</li>
-</ul>
-
-<h2 id="t5">5. Графы</h2>
+</ul></section>
+<section id="t5"><h2><span class="n">5</span>Графы</h2>
 <ul>
 <li>Граф G = (V, E): вершины и рёбра. <b>Степень</b> вершины — число рёбер. <b>Лемма о рукопожатиях:</b> сумма степеней = 2|E| → число вершин нечётной степени чётно.</li>
 <li><b>Путь, цикл, связность.</b> <b>Дерево</b> — связный граф без циклов; у дерева с n вершинами ровно n − 1 рёбер.</li>
@@ -63,16 +61,17 @@
 <li><b>Гамильтонов цикл</b> — через каждую вершину один раз (простого критерия нет).</li>
 <li>Представление: матрица смежности, список смежности.</li>
 <li>Алгоритмы: обход в ширину (BFS) и глубину (DFS); <b>Дейкстра</b> — кратчайшие пути при неотрицательных весах; <b>Краскал / Прим</b> — минимальное остовное дерево.</li>
-</ul>
-
-<h2 id="q">Задачи для самопроверки</h2>
+</ul></section>
+<section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
 <ol>
-<li>Сколько подмножеств у множества {a, b, c, d}? <span class="ans">16</span></li>
-<li>Сколькими способами можно рассадить 5 человек в ряд? <span class="ans">120</span></li>
-<li>C<sub>6</sub><sup>2</sup> = ? <span class="ans">15</span></li>
-<li>Когда A → B ложно? <span class="ans">A = 1, B = 0</span></li>
-<li>Сколько рёбер у дерева с 10 вершинами? <span class="ans">9</span></li>
-<li>Может ли в графе быть ровно 3 вершины нечётной степени? <span class="ans">нет</span></li>
-</ol>
-<p class="foot">Нашли ошибку или есть конспект лучше? Добавьте свой во вкладку «Материалы» в Hashar — студенты помогают студентам.</p>
+<li><details><summary><span>Сколько подмножеств у множества {a, b, c, d}?</span></summary><p class="ans">16</p></details></li>
+<li><details><summary><span>Сколькими способами можно рассадить 5 человек в ряд?</span></summary><p class="ans">120</p></details></li>
+<li><details><summary><span>C<sub>6</sub><sup>2</sup> = ?</span></summary><p class="ans">15</p></details></li>
+<li><details><summary><span>Когда A → B ложно?</span></summary><p class="ans">A = 1, B = 0</p></details></li>
+<li><details><summary><span>Сколько рёбер у дерева с 10 вершинами?</span></summary><p class="ans">9</p></details></li>
+<li><details><summary><span>Может ли в графе быть ровно 3 вершины нечётной степени?</span></summary><p class="ans">нет</p></details></li>
+</ol></section>
+<footer><p>Конспект составлен Hashar с помощью ИИ, преподаватели его не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p>Нашли ошибку или есть конспект лучше? <a href="https://mahmud0remo3272-oss.github.io/kfu-work/app/">Добавьте свой в Hashar</a>, вкладка «Материалы».</p>
+<p><a class="back" href="./"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path fill="currentColor" d="M1 0h11v6H1zM14 0h11v6H14zM0 7h6v6H0zM8 7h10v6H8zM20 7h6v6h-6zM1 14h11v6H1zM14 14h11v6H14z"/></svg><span>Ко всем конспектам</span></a></p></footer>
 </main></body></html>
