@@ -34,7 +34,9 @@
     input.addEventListener('input', () => { filter(); show(input.value.trim() ? 'all' : current()); });
     addEventListener('popstate', () => route(true));
     route(false);
-    if (location.hash) requestAnimationFrame(() => scrollTo(0, 0));
+    // the hash only names the programme: undo the browser's jump to it, but keep the place on Back
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (location.hash && nav?.type === 'navigate') addEventListener('load', () => setTimeout(() => scrollTo(0, 0)));
     return;
   }
   const links = $('.toc a'), strip = document.querySelector('.toc div');
