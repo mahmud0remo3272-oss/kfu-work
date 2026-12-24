@@ -14,6 +14,12 @@ main,.in{max-width:720px;margin:0 auto;padding:0 16px}
 h1,h2{text-wrap:balance;letter-spacing:-.02em}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .brand,.back{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;text-decoration:none;min-height:44px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{min-height:46px;padding:0 18px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:700 15px Manrope,sans-serif;cursor:pointer}
+.acts button:first-child{background:var(--c);border-color:var(--c);color:#fff}
+.acts .done[aria-pressed="true"]{background:var(--card);color:var(--fg);border-color:var(--edge)}
+.acts button:active{filter:brightness(.88)}
+.acts button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 footer{margin-top:32px;padding:14px 0 32px;border-top:1px solid var(--line);color:var(--hint);font-size:14px}
 footer p{margin:0 0 8px}
 
@@ -43,6 +49,23 @@ footer p{margin:0 0 8px}
 .k:focus-visible{outline:3px solid #fff;outline-offset:-5px;z-index:2;box-shadow:0 0 0 3px #17202b}
 @media (hover:hover){.k:hover{filter:brightness(1.16)}}
 .k:active{filter:brightness(.82)}
+/* an empty place in the bond: a student's note goes here */
+.niche{flex:1;min-width:0;margin:calc(var(--h)*.045) calc(var(--w)*.018);display:grid;place-items:center;border-radius:4px;text-align:center;text-decoration:none;color:#f6ead6;font:800 clamp(12px,3.75cqw,17px)/1.1 "Shantell Sans",Manrope,sans-serif;background:linear-gradient(#21150d,#3b2819);box-shadow:inset 0 11px 12px -2px rgb(0 0 0/.85),inset 9px 0 9px -4px rgb(0 0 0/.7),inset -2px -3px 3px rgb(255 214 168/.28);transition:background .16s}
+.niche span{filter:url(#paint)}
+.niche:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+@media (hover:hover){.niche:hover{background:linear-gradient(#33210f,#553a22)}}
+.k small{display:block;font-size:.8em;margin-top:2px}
+.k.guest span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* read: a chalk tick in the corner */
+.k.read::after{content:"";position:absolute;right:7%;top:14%;width:clamp(15px,4.4cqw,20px);aspect-ratio:1;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat;filter:url(#paint)}
+.wall{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13.5c2 1.200 4 3.500 5.300 6C11 13 15.500 7 21.500 3.500' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ask,.teach{padding-top:26px}
+.ask h2,.teach h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.ask p,.teach p{margin:0 0 10px;max-width:68ch}
+.ask .from{font-size:14px}
+.ask .qq{font-size:18px;font-weight:600;min-height:3em}
+.ask .aa{padding:9px 14px;border-radius:5px;background:var(--c);color:#fff;font-weight:600}
+.teach ul{margin:0;padding-left:20px;max-width:68ch}.teach li{margin:6px 0}
 /* a course of dressed stone: caps the wall and separates its parts */
 .slab{position:relative;z-index:1;margin:0;min-height:50px;padding:8px max(16px,calc(50cqw - var(--w)*var(--n,1) + 16px));display:flex;align-items:center;justify-content:space-between;gap:12px;color:#2a231a;text-shadow:0 1px 0 rgb(255 255 255/.55);background:linear-gradient(rgb(255 255 255/.34),transparent 16%,transparent 78%,rgb(40 26 12/.42)),url(slab.jpg) 50% 50%/auto 100%;box-shadow:0 9px 12px -3px rgb(24 13 5/.72),0 2px 2px rgb(24 13 5/.5);outline:none}
 h2.slab{font-size:20px;font-weight:800;min-height:58px;line-height:1.15}
@@ -102,4 +125,4 @@ details[open] summary::after{transform:rotate(225deg)}
 @media (max-width:639.98px){.bond li:nth-child(3n){grid-column:2/4}}
 @media (min-width:640px){.bond li:nth-child(7n+5){grid-column:2/4}}
 @media (prefers-color-scheme:dark){.wall{filter:brightness(.86)}}
-@media print{.toc,footer,.brand{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}
+@media print{.toc,footer,.brand,.course,.acts{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}
