@@ -10,7 +10,7 @@
     const norm = s => s.toLowerCase().replace(/ё/g, 'е');
     const show = (id, lay) => {
       if (!walls.some(w => w.id === id)) id = 'all';
-      walls.forEach(w => { w.hidden = w.id !== id; w.classList.toggle('lay', lay && w.id === id); });
+      walls.forEach(w => { w.hidden = w.id !== id; w.classList.toggle('lay', !!lay && w.id === id); });
       $('.pick a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       $('li', document.getElementById(id)).forEach((li, i) => li.style.setProperty('--i', Math.min(i, 24)));
     };
