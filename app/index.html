@@ -1,11 +1,11 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1c8fd6"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KFU Work"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Hashar — студенты помогают студентам</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#a0421d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hashar"><script src="https://telegram.org/js/telegram-web-app.js"></script><title>Hashar — студенты помогают студентам</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>[hidden]{display:none!important}
 /* Telegram-Wallet-style Mini App. Telegram theme params inside Telegram, light/dark fallbacks outside. */
 :root{
   --bg:var(--tg-theme-secondary-bg-color,#f1f1f4); --card:var(--tg-theme-section-bg-color,#fff); --ink:var(--tg-theme-text-color,#000);
-  --hint:var(--tg-theme-hint-color,#8a8a8e); --accent:var(--tg-theme-button-color,#2AABEE); --accent-ink:var(--tg-theme-button-text-color,#fff);
+  --hint:var(--tg-theme-hint-color,#8a8a8e); --accent:var(--tg-theme-button-color,#a0421d); --accent-ink:var(--tg-theme-button-text-color,#fff);
   --sep:#e6e6eb; --ok:#34c759; --hot:#ff3b30; --warn:#ff9f0a; --f:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--tg-theme-secondary-bg-color,#1c1c1d);--card:var(--tg-theme-section-bg-color,#2c2c2e);--ink:var(--tg-theme-text-color,#fff);--hint:var(--tg-theme-hint-color,#98989f);--sep:#3a3a3c;color-scheme:dark}}
@@ -78,7 +78,7 @@ button{font-family:var(--f)}
 .sort button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent)}
 .empty{text-align:center;color:var(--hint);padding:24px 14px;font-size:14px}
 /* passport card, mirrors the site's Career Passport */
-.pass{border-radius:18px;padding:16px;margin-bottom:16px;color:#fff;background:linear-gradient(140deg,#1c8fd6,#0b3b66);position:relative;overflow:hidden}
+.pass{border-radius:18px;padding:16px;margin-bottom:16px;color:#fff;background:linear-gradient(140deg,#a0421d,#4a2010);position:relative;overflow:hidden}
 .pass:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
 .pass .ph{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;opacity:.85;font-weight:700}
 .pass .pm{display:flex;gap:14px;align-items:center;margin:14px 0 12px}
@@ -94,6 +94,7 @@ button{font-family:var(--f)}
 .set{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--sep)}
 .set:last-child{border-bottom:0}
 .set>span{flex:1}
+.set input[type=url]{border:0;background:var(--bg);color:var(--ink);font:600 14px var(--f);border-radius:9px;padding:10px;width:100%;margin-top:6px}
 .set select,.set input[type=text]{border:0;background:var(--bg);color:var(--ink);font:600 14px var(--f);border-radius:9px;padding:7px 10px;max-width:58%}
 .sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--sep);position:relative;cursor:pointer;transition:background .2s;margin:0;flex:0 0 51px}
 .sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
@@ -176,11 +177,28 @@ button{font-family:var(--f)}
 .lg-lang button{border:0;background:var(--card);color:var(--hint);font:800 12px var(--f);border-radius:999px;padding:7px 12px;cursor:pointer}
 .lg-lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 body.no-tabs .tabs{display:none}
+/* the wall: same bricks and textures as the notes site */
+.wallw{margin:0 -16px 16px;container-type:inline-size}
+.slab{margin:0;min-height:48px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;font-size:17px;font-weight:800;color:#2a231a;text-shadow:0 1px 0 rgb(255 255 255/.55);background:linear-gradient(rgb(255 255 255/.34),transparent 16%,transparent 78%,rgb(40 26 12/.42)),url(../notes/slab.jpg) 50% 50%/auto 100%;box-shadow:0 9px 12px -3px rgb(24 13 5/.72)}
+.slab.sm{min-height:40px;font-size:15px}
+.bond{--w:50cqw;--h:calc(var(--w)*.3125);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,calc(var(--w)/2));grid-auto-rows:var(--h);background:url(../notes/wall.jpg) 50% 0/calc(var(--w)*4) calc(var(--h)*6)}
+.bond li{grid-column:span 2;display:flex;min-width:0}.bond li:nth-child(3n){grid-column:2/4}
+.k,.niche{border:0;flex:1;min-width:0;display:grid;place-items:center;text-align:center;padding:4px 11px;cursor:pointer;font:800 clamp(12px,3.75cqw,16px)/1.1 "Shantell Sans",var(--f);overflow-wrap:anywhere}
+.k{color:#fffaf0;background:var(--tex) 0 0/100% 300%}.bond li:nth-child(3n+2) .k{background-position:0 50%}.bond li:nth-child(3n) .k{background-position:0 100%}
+.k.gen,.k.eco{color:#1a0b03}.k span{text-wrap:balance;filter:url(#paint)}
+.k:active{filter:brightness(.82)}
+.k:focus-visible,.niche:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.niche{margin:calc(var(--h)*.045) calc(var(--w)*.018);border-radius:4px;color:#f6ead6;background:linear-gradient(#21150d,#3b2819);box-shadow:inset 0 11px 12px -2px rgb(0 0 0/.85),inset 9px 0 9px -4px rgb(0 0 0/.7),inset -2px -3px 3px rgb(255 214 168/.28)}
+.k.lech{--tex:url(../notes/b-lech.jpg)}.k.stom{--tex:url(../notes/b-stom.jpg)}.k.farm{--tex:url(../notes/b-farm.jpg)}.k.bioh{--tex:url(../notes/b-bioh.jpg)}.k.eco{--tex:url(../notes/b-eco.jpg)}.k.it{--tex:url(../notes/b-it.jpg)}.k.avto{--tex:url(../notes/b-avto.jpg)}.k.geo{--tex:url(../notes/b-geo.jpg)}.k.ling{--tex:url(../notes/b-ling.jpg)}.k.jour{--tex:url(../notes/b-jour.jpg)}.k.gen{--tex:url(../notes/b-gen.jpg)}
+.pr{width:100%;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:700 15px var(--f);padding:12px;margin-bottom:10px}
+.gate{display:grid;place-items:center;width:100%;min-height:112px;border:0;border-radius:14px;margin:4px 0 16px;padding:14px;cursor:pointer;color:#fffaf0;text-align:center;background:linear-gradient(rgb(40 18 6/.52),rgb(40 18 6/.52)),url(../notes/wall.jpg) 0 0/660px auto}
+.gate b{display:block;font:800 23px/1.15 "Shantell Sans",var(--f)}.gate span{display:block;font-size:13.5px;font-weight:600;margin-top:4px}
 </style></head><body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paint" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".38 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 5" result="h"/><feComposite in="d" in2="h" operator="in"/></filter></svg>
 <div class="app">
   <section class="view login" id="v-login" hidden>
-    <img class="lg-ic" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235cc6f7'/%3E%3Cstop offset='1' stop-color='%231c8fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Cpath d='M196 168v-22a30 30 0 0 1 30-30h60a30 30 0 0 1 30 30v22' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Crect x='108' y='168' width='296' height='220' rx='44' fill='%23fff'/%3E%3Cpath d='M190 280l46 46 92-98' fill='none' stroke='%231c8fd6' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <img class="lg-ic" alt="" src="icon-192.png">
     <h1>Hashar</h1>
     <p data-t="lg_p"></p>
     <div id="tgLogin" class="lg-w"></div>
@@ -193,7 +211,7 @@ body.no-tabs .tabs{display:none}
   </section>
 
   <section class="view" id="v-home">
-    <div class="top"><span class="brand"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235cc6f7'/%3E%3Cstop offset='1' stop-color='%231c8fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Cpath d='M196 168v-22a30 30 0 0 1 30-30h60a30 30 0 0 1 30 30v22' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Crect x='108' y='168' width='296' height='220' rx='44' fill='%23fff'/%3E%3Cpath d='M190 280l46 46 92-98' fill='none' stroke='%231c8fd6' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">Hashar</span>
+    <div class="top"><span class="brand"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg>Hashar</span>
       <button class="chip" type="button" id="langBtn" aria-label="Language" style="padding:6px 12px">RU</button></div>
     <div class="seg" role="group" aria-label="Role" id="roleSeg"><button type="button" data-role="student" data-t="r_st"></button><button type="button" data-role="client" data-t="r_cl"></button><button type="button" data-role="curator" data-t="r_cu"></button></div>
     <div id="homeBody"></div>
@@ -204,7 +222,9 @@ body.no-tabs .tabs{display:none}
     <div class="top"><h1 data-t="t_mats"></h1></div>
     <p class="small" data-t="mats_p" style="margin:0 2px 10px;color:var(--hint)"></p>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--hint)" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" data-tp="mats_s" aria-label="Search"></label>
-    <div class="chips" id="mchips"></div>
+    <select class="pr" id="mprog" aria-label="Programme"></select>
+    <div class="wallw" id="wall"></div>
+    <div class="gh"><span data-t="m_st_t"></span></div>
     <div class="grp" id="matList"></div>
     <button class="main" type="button" id="addMatBtn" data-t="mat_add"></button>
   </section>
@@ -246,6 +266,9 @@ var tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()
 var $=function(id){return document.getElementById(id)};
 // T[key] = [ru, uz, en]
 var T={
+w_gate:['Знания строим вместе','Bilimni birga quramiz','We build knowledge together'],w_gate_s:['65 конспектов для 1 курса','1-kurs uchun 65 ta konspekt','65 notes for year 1'],w_all:['Все направления','Barcha yoʻnalishlar','All programmes'],w_core:['Профильные предметы','Asosiy fanlar','Core subjects'],w_gen:['Общие предметы','Umumiy fanlar','General subjects'],w_add:['+ Твой конспект','+ Sening konspekting','+ Your note'],m_st_t:['Поделились студенты','Talabalar ulashgan','Shared by students'],
+m_prog:['Направление','Yoʻnalish','Programme'],m_named:['Показать моё имя на стене','Ismimni devorda koʻrsatish','Show my name on the wall'],m_sent:['Спасибо! После проверки конспект станет кирпичом на стене.','Rahmat! Tekshiruvdan soʻng konspekt devordagi gʻishtga aylanadi.','Thanks! Once checked, your note becomes a brick on the wall.'],m_wall1:['Поставить на стену','Devorga qoʻyish','Put on the wall'],m_wall0:['Снять со стены','Devordan olish','Take off the wall'],m_onwall:['На стене','Devorda','On the wall'],m_wait:['Ждёт проверки','Tekshiruvda','Awaiting review'],
+rp_t:['Ошибка в конспекте','Konspektdagi xato','A mistake in the note'],rp_l:['Что исправить?','Nimani tuzatish kerak?','What should be fixed?'],rp_ph:['Например: в теме 3 неверная формула, правильно так…','Masalan: 3-mavzuda formula xato, toʻgʻrisi…','E.g. the formula in topic 3 is wrong, it should be…'],rp_go:['Отправить','Yuborish','Send'],rp_ok:['Спасибо! Проверим и исправим.','Rahmat! Tekshirib, tuzatamiz.','Thanks! We will check and fix it.'],rp_demo:['Войдите через Telegram, чтобы отправить','Yuborish uchun Telegram orqali kiring','Log in with Telegram to send'],
 t_mats:['Материалы','Materiallar','Materials'],mats_p:['Конспекты, билеты и шпаргалки от однокурсников. Делитесь ссылками — это и есть хашар.','Kursdoshlardan konspekt, bilet va shpargalkalar. Havolalar bilan boʻlishing — bu hashar.','Notes, exam questions and cheat sheets from coursemates. Share links — that’s hashar.'],
 mats_s:['Предмет или тема','Fan yoki mavzu','Subject or topic'],mat_add:['+ Поделиться материалом','+ Material ulashish','+ Share a material'],m_all:['Все','Hammasi','All'],m_mine:['Мой курс','Mening kursim','My year'],
 nomats:['Пока пусто. Поделитесь первым — конспектом, билетами или полезной ссылкой.','Hozircha boʻsh. Birinchi boʻlib konspekt, biletlar yoki foydali havola ulashing.','Nothing yet. Be the first to share notes, exam questions or a useful link.'],
@@ -355,7 +378,8 @@ var S=fresh();
 try{var sv=JSON.parse(localStorage.getItem('kw-v2')||'null');if(sv)for(var k in sv)S[k]=sv[k];}catch(e){}
 // online: server is the source of truth, keep only UI prefs locally
 function save(){try{if(typeof ONLINE!=='undefined'&&ONLINE)localStorage.setItem('kw-pref',JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif}));else localStorage.setItem('kw-v2',JSON.stringify(S))}catch(e){}}
-var cat='all',q='',sortBy='new',view='home',mq='',mcat='all';
+var cat='all',q='',sortBy='new',view='home',mq='',WALL=null,PROG='all',PSET=false;
+try{PROG=localStorage.getItem('hashar-app-prog')||'all'}catch(e){}
 // demo materials (offline demo only; online they come from the server)
 var MATS=[{id:1,subj:'Микроэкономика',course:2,title:'Билеты к экзамену + ответы',url:'https://t.me/',author:'Нилуфар Т.',votes:14,voted:0,mine:0},{id:2,subj:'Английский язык',course:1,title:'Конспект: Present Perfect за 1 страницу',url:'https://t.me/',author:'Азиз К.',votes:9,voted:0,mine:0},{id:3,subj:'Информатика',course:1,title:'Excel: шпаргалка по формулам',url:'https://t.me/',author:'Жасур Р.',votes:6,voted:0,mine:0}];
 function loc(){return lang==='en'?'en-US':'ru-RU'}
@@ -372,12 +396,12 @@ var INTG=!!(tg&&tg.initData),LOGIN=null,DEMO=false;
 if(!INTG){try{LOGIN=localStorage.getItem('kw-login');DEMO=sessionStorage.getItem('kw-demo')==='1'}catch(e){}}
 var ONLINE=!!(API&&(INTG||LOGIN)),ME=null,AP_ORD={},QUEUE=[],LOADING=ONLINE;
 var NEED_LOGIN=!INTG&&!LOGIN&&!DEMO&&location.protocol==='https:';
-function authHeader(){return INTG?{'x-init-data':tg.initData}:{'x-tg-login':LOGIN}}
+function authHeader(){return INTG?{'x-init-data':tg.initData}:{'x-tg-login':LOGIN.replace(/[^\x20-\x7e]/g,function(c){return '\\u'+('000'+c.charCodeAt(0).toString(16)).slice(-4)})}}
 window.onTelegramAuth=function(u){try{localStorage.setItem('kw-login',JSON.stringify(u));sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()};
 function logout(){try{localStorage.removeItem('kw-login');sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()}
-var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажите предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа'},
- uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq',mat_title:'Nomi juda qisqa',mat_subj:'Fanni yozing',mat_url:'https:// bilan boshlanadigan havola kerak',forbidden:'Ruxsat yoʻq'},
- en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server',mat_title:'Title is too short',mat_subj:'Enter the subject',mat_url:'A link starting with https:// is required',forbidden:'Not allowed'}};
+var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажите предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа',many_reports:'Не больше 10 сообщений в день'},
+ uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq',mat_title:'Nomi juda qisqa',mat_subj:'Fanni yozing',mat_url:'https:// bilan boshlanadigan havola kerak',forbidden:'Ruxsat yoʻq',many_reports:'Kuniga 10 tadan koʻp emas'},
+ en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server',mat_title:'Title is too short',mat_subj:'Enter the subject',mat_url:'A link starting with https:// is required',forbidden:'Not allowed',many_reports:'Up to 10 reports a day'}};
 function api(action,body){var h=authHeader();h['content-type']='application/json';return fetch(API+'/api/'+action,{method:'POST',headers:h,body:JSON.stringify(body||{})})
   .then(function(r){return r.json().then(function(j){if(!r.ok){if(r.status===401&&LOGIN)logout();throw new Error(j.error||'server')}return j})})
   .then(function(s){fromServer(s);return s},function(e){var m=ERR[lang][e.message]||ERR[lang].net;toast(m);haptic('error');throw e})}
@@ -393,8 +417,8 @@ function fromServer(s){var me=s.me;ME=me;LOADING=false;S.name=me.name;S.role=me.
   S.hist=s.hist.map(function(h){return {k:h.kind,a:h.amount,o:h.order_id,t:h.title,m:h.method,pend:h.status==='pending',ts:h.ts}});
   S.rec=s.records.map(function(r){return {t:r.title,r:r.rating||'—'}});S.bdg=s.badges;S.jobs=s.records.length;S.cu=s.cu;S.fund=s.fund;
   QUEUE=s.queue.map(function(o){return {k:'srv',id:o.id,o:{id:o.id,cat:o.cat,p:o.price,days:o.days,title:o.title,desc:o.descr},who:o.worker_name||'—'}});
-  MATS=(s.mats||[]).map(function(m){return {id:m.id,subj:m.subj,course:m.course,title:m.title,url:m.url,author:m.author,votes:m.votes,voted:m.voted,mine:m.user_id===me.id}});
-  S.uni=me.uni||'';S.fac=me.fac||'';S.course=me.course||null;S.grp=me.grp||'';
+  MATS=(s.mats||[]).map(function(m){return {id:m.id,subj:m.subj,course:m.course,title:m.title,url:m.url,author:m.author,votes:m.votes,voted:m.voted,mine:m.user_id===me.id,ok:m.ok,prog:m.prog}});
+  if(me.prog&&!PSET)PROG=me.prog;S.uni=me.uni||'';S.fac=me.fac||'';S.course=me.course||null;S.grp=me.grp||'';
   render();}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function haptic(kind){try{if(!tg||!tg.HapticFeedback)return;kind?tg.HapticFeedback.notificationOccurred(kind):tg.HapticFeedback.selectionChanged()}catch(e){}}
@@ -417,6 +441,7 @@ function tl(stage,fin){var d=el('div','tl'+(fin?' fin':''));for(var i=0;i<5;i++)
 
 /* ---------- HOME ---------- */
 function homeStudent(h){
+  var gt=el('button','gate');gt.type='button';var gd=el('div');gd.appendChild(el('b',null,t('w_gate')));gd.appendChild(el('span',null,t('w_gate_s')));gt.appendChild(gd);gt.addEventListener('click',function(){go('mats')});h.appendChild(gt);
   var e=el('div','earn');e.appendChild(el('small',null,t('earned')));var b=el('b',null,num(S.bal)+' ');b.appendChild(el('span',null,t('sum')));e.appendChild(b);
   var pc=Math.min(100,Math.round(S.bal/S.goal*100)),g=el('div','goal');g.appendChild(el('span',null,t('goal')+' '+fmt(S.goal)));var gb=el('span','gb'),gi=el('i');gi.style.width=pc+'%';gb.appendChild(gi);g.appendChild(gb);g.appendChild(el('span',null,pc+'%'));e.appendChild(g);h.appendChild(e);
   var a=el('div','acts');a.appendChild(actBtn('⌕',t('a_find'),function(){go('orders')}));a.appendChild(actBtn('✓',t('a_app'),function(){go('mine')}));a.appendChild(actBtn('▤',t('a_pass'),function(){go('profile')}));a.appendChild(actBtn('↑',t('a_wd'),openWithdraw));h.appendChild(a);
@@ -462,23 +487,41 @@ function renderMine(){var b=$('mineBody');b.textContent='';
 }
 
 /* ---------- MATERIALS ---------- */
-function renderMats(){var l=MATS.filter(function(m){return (mcat==='all'||mcat==='mine'&&S.course&&m.course===S.course)&&(m.title+' '+m.subj).toLowerCase().indexOf(mq)>-1});
-  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'▤');ic.style.background='#34c759';return row({icon:ic,t:m.title,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:'♥ '+m.votes,click:function(){openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
-  var ch=$('mchips');ch.textContent='';[['all',t('m_all')],['mine',t('m_mine')]].forEach(function(x){var b=el('button','chip',x[1]);b.type='button';b.setAttribute('aria-pressed',String(x[0]===mcat));b.addEventListener('click',function(){mcat=x[0];renderMats();haptic()});ch.appendChild(b)});
+var NOTES='../notes/';
+function noteOf(m){var x=/\/kfu-work\/notes\/([a-z]+)\.html$/.exec(m.url||'');return x&&x[1]}
+function brick(f,name,cls){var li=el('li'),b=el('button','k '+cls);b.type='button';b.appendChild(el('span',null,name));b.addEventListener('click',function(){var m=MATS.filter(function(x){return noteOf(x)===f})[0];m?openMat(m):openLink(new URL(NOTES+f+'.html',location.href).href)});li.appendChild(b);return li}
+function slab(txt,n,sm){var d=el('div','slab'+(sm?' sm':''));d.appendChild(el('span',null,txt));if(n!=null)d.appendChild(el('span',null,String(n)));return d}
+function bond(items,p){var u=el('ul','bond');items.forEach(function(i){u.appendChild(i)});if(p){var li=el('li'),b=el('button','niche');b.type='button';b.appendChild(el('span',null,t('w_add')));b.addEventListener('click',function(){openAddMat(p)});li.appendChild(b);u.appendChild(li)}return u}
+function renderWall(){var w=$('wall'),ps=$('mprog');w.textContent='';if(!WALL)return;
+  ps.textContent='';[{id:'all',name:t('w_all')}].concat(WALL.progs).forEach(function(p){var o=el('option',null,p.name);o.value=p.id;ps.appendChild(o)});
+  var p=WALL.progs.filter(function(x){return x.id===PROG})[0];ps.value=p?PROG:'all';
+  if(mq||!p){var fs=Object.keys(WALL.notes).filter(function(f){return (WALL.notes[f][0]+' '+WALL.notes[f][2]).toLowerCase().indexOf(mq)>-1});
+    w.appendChild(slab(t('w_all'),fs.length));w.appendChild(bond(fs.map(function(f){return brick(f,WALL.notes[f][0],WALL.notes[f][1])}),p?p.id:'gen'));return}
+  w.appendChild(slab(t('w_core'),p.core.length));w.appendChild(bond(p.core.map(function(x){return brick(x[0],x[1],p.id)}),p.id));
+  w.appendChild(slab(t('w_gen'),p.gen.length,true));w.appendChild(bond(p.gen.map(function(x){return brick(x[0],x[1],'gen')})))}
+function renderMats(){renderWall();
+  var l=MATS.filter(function(m){return !noteOf(m)&&(m.title+' '+m.subj).toLowerCase().indexOf(mq)>-1});
+  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'▤');ic.style.background='#a0421d';return row({icon:ic,t:m.title,badge:m.ok?[t('m_onwall'),'okb']:(m.mine||ME&&ME.curator)&&ONLINE?[t('m_wait'),'wb']:null,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:'♥ '+m.votes,click:function(){openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
 }
+function setProg(v){PROG=v;PSET=true;try{localStorage.setItem('hashar-app-prog',v)}catch(e){}if(ONLINE)api('profile',{prog:v==='all'?null:v}).catch(function(){});renderWall();haptic()}
+function openReport(f){var nm=WALL&&WALL.notes[f]?WALL.notes[f][2]:f;open(function(s){s.appendChild(el('h3',null,t('rp_t')));s.appendChild(el('p',null,nm));s.appendChild(el('span','lbl',t('rp_l')));var ta=el('textarea','msg');ta.maxLength=600;ta.placeholder=t('rp_ph');ta.setAttribute('aria-label',t('rp_l'));s.appendChild(ta);
+  s.appendChild(mainBtn(t('rp_go'),function(){var x=ta.value.trim();if(x.length<5){ta.focus();toast(t('rp_l'));return}if(!ONLINE){toast(t('rp_demo'));return}api('report',{note:f,txt:x}).then(function(){close();toast(t('rp_ok'));haptic('success')},function(){})}))})}
 function openMat(m){open(function(s){s.appendChild(el('h3',null,m.title));var mt=el('div','meta');[m.subj,m.course?m.course+' '+t('m_course').toLowerCase():null,t('m_by')+': '+(m.author||'—')].filter(Boolean).forEach(function(x){mt.appendChild(el('span',null,x))});s.appendChild(mt);
   s.appendChild(mainBtn(t('m_open'),function(){openLink(m.url)}));
   s.appendChild(ghostBtn((m.voted?'♥ ':'♡ ')+t('m_help')+' · '+m.votes,function(){act('vote',{mat_id:m.id},function(){m.voted=m.voted?0:1;m.votes+=m.voted?1:-1},function(){close();haptic('success')})}));
+  if(ONLINE&&ME&&ME.curator&&!noteOf(m))s.appendChild(ghostBtn(t(m.ok?'m_wall0':'m_wall1'),function(){act('wallmat',{mat_id:m.id},function(){},function(){close();haptic('success')})}));
   if(m.mine||(ME&&ME.curator)){var d=ghostBtn(t('m_del'),function(){act('delmat',{mat_id:m.id},function(){MATS=MATS.filter(function(x){return x!==m})},close)});d.style.color='#ff3b30';s.appendChild(d)}
 })}
-function openAddMat(){open(function(s){s.appendChild(el('h3',null,t('mat_add').replace('+ ','')));
+function openAddMat(prog){prog=typeof prog==='string'?prog:PROG;open(function(s){s.appendChild(el('h3',null,t('mat_add').replace('+ ','')));
   function fld(lbl,ph,max){var w=el('label','set');w.style.display='block';w.appendChild(el('span',null,lbl));var i=el('input');i.type='text';i.maxLength=max;i.placeholder=ph||'';i.style.width='100%';i.style.marginTop='6px';w.appendChild(i);s.appendChild(w);return i}
   var ti=fld(t('m_title'),t('m_title_ph'),80),su=fld(t('m_subj'),'',40),ur=fld(t('m_url'),'https://',300);ur.type='url';
   var cw=el('label','set');cw.appendChild(el('span',null,t('m_course')));var cs=el('select');[1,2,3,4,5,6].forEach(function(n){var o=el('option',null,String(n));o.value=n;cs.appendChild(o)});cs.value=S.course||1;cw.appendChild(cs);s.appendChild(cw);
+  var pw=el('label','set');pw.appendChild(el('span',null,t('m_prog')));var ps=el('select');(WALL?WALL.progs:[]).concat([{id:'gen',name:t('w_gen')}]).forEach(function(p){var o=el('option',null,p.name);o.value=p.id;ps.appendChild(o)});ps.value=prog==='all'?'gen':prog;pw.appendChild(ps);s.appendChild(pw);
+  var nw=el('label','set');nw.appendChild(el('span',null,t('m_named')));var nm=el('input','sw');nm.type='checkbox';nw.appendChild(nm);s.appendChild(nw);
   s.appendChild(el('p','small',t('m_note')));
-  s.appendChild(mainBtn(t('m_send'),function(){var b={title:ti.value.trim(),subj:su.value.trim(),url:ur.value.trim(),course:+cs.value};
+  s.appendChild(mainBtn(t('m_send'),function(){var b={title:ti.value.trim(),subj:su.value.trim(),url:ur.value.trim(),course:+cs.value,prog:ps.value,named:nm.checked};
     if(!ONLINE){if(b.title.length<3||b.subj.length<2||!/^https:\/\//i.test(b.url)){toast(ERR[lang][b.title.length<3?'mat_title':b.subj.length<2?'mat_subj':'mat_url']);return}}
-    act('addmat',b,function(){MATS.unshift({id:Date.now(),subj:b.subj,course:b.course,title:b.title,url:b.url,author:S.name,votes:0,voted:0,mine:1})},function(){close();toast(t('m_ok'));haptic('success')})}));
+    act('addmat',b,function(){MATS.unshift({id:Date.now(),subj:b.subj,course:b.course,title:b.title,url:b.url,author:S.name,votes:0,voted:0,mine:1})},function(){close();toast(t(ONLINE?'m_sent':'m_ok'));haptic('success')})}));
 })}
 
 /* ---------- ORDERS ---------- */
@@ -615,7 +658,7 @@ document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener(
 function go(v){view=v;['home','mats','orders','mine','profile'].forEach(function(k){$('v-'+k).hidden=(k!==v)});document.querySelectorAll('.tab').forEach(function(x){if(x.getAttribute('data-tab')===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});scrollTo(0,0);haptic()}
 document.querySelectorAll('[data-tab]').forEach(function(x){x.addEventListener('click',function(){go(x.getAttribute('data-tab'))})});
 document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){sortBy=b.getAttribute('data-sort');document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render();haptic()})});
-$('mq').addEventListener('input',function(){mq=this.value.trim().toLowerCase();renderMats()});$('addMatBtn').addEventListener('click',openAddMat);
+$('mq').addEventListener('input',function(){mq=this.value.trim().toLowerCase();renderMats()});$('addMatBtn').addEventListener('click',function(){openAddMat()});$('mprog').addEventListener('change',function(){setProg(this.value)});
 $('q').addEventListener('input',function(){q=this.value.trim().toLowerCase();renderOrders()});
 $('postBtn').addEventListener('click',function(){openNew()});
 $('langBtn').addEventListener('click',function(){setLang({ru:'uz',uz:'en',en:'ru'}[lang])});
@@ -656,10 +699,12 @@ if(NEED_LOGIN){
   $('tgLogin').appendChild(sc);
 }
 // bot buttons open a specific screen: ?start=new|student|mine|passport
-var START=null;try{var qp=new URLSearchParams(location.search);START=qp.get('start');var ql=qp.get('lang');if(ql&&LI[ql]!=null&&ql!==lang)setLang(ql)}catch(e){}
-function applyStart(){var s=START;START=null;if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='mats')go('mats');else if(s==='passport'){if(S.role!=='student')setRole('student');go('profile')}}
-if(!ONLINE&&!NEED_LOGIN)applyStart();
-if(ONLINE){api('state').then(applyStart,function(){});
+var START=null,SP='',SN='';try{var qp=new URLSearchParams(location.search);START=qp.get('start');SP=(qp.get('prog')||'').replace(/[^a-z]/g,'');SN=(qp.get('note')||'').replace(/[^a-z]/g,'');var ql=qp.get('lang');if(ql&&LI[ql]!=null&&ql!==lang)setLang(ql)}catch(e){}
+function applyStart(){var s=START;START=null;if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='mats')go('mats');else if(s==='addmat'){go('mats');openAddMat(SP||PROG)}else if(s==='report'&&SN){go('mats');openReport(SN)}else if(s==='passport'){if(S.role!=='student')setRole('student');go('profile')}}
+// the wall's list of subjects is shared with the notes site
+var READY=fetch(NOTES+'wall.json?v=9').then(function(r){return r.json()}).then(function(j){WALL=j;renderWall()}).catch(function(){});
+if(!ONLINE&&!NEED_LOGIN)READY.then(applyStart);
+if(ONLINE){Promise.all([api('state'),READY]).then(applyStart,function(){});
   // refresh when the user comes back to the app (e.g. after a bot notification)
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&bg.hidden)api('state').catch(function(){})})}
 })();

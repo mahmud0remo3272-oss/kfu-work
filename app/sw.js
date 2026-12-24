@@ -1,6 +1,6 @@
-// KFU Work service worker: makes the app installable and opens it offline with the last cached version.
+// Hashar service worker: makes the app installable and opens it offline with the last cached version.
 // API calls (workers.dev) and Telegram scripts always go to the network.
-const CACHE = 'kfu-work-v1';
+const CACHE = 'hashar-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
