@@ -1,9 +1,8 @@
-/* Hashar notes. A hashar is a mahalla building together: the index is that mahalla, inside each house is a majolica wall. */
-:root{--bg:#f7f9fb;--fg:#17202b;--hint:#566273;--line:#d9e0e8;--card:#fff;--tint:9%;--c:#1d5f8a;--link:#17639a;
-  --adras:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Cpath d='M0 0l6 9-6 9zM48 0l-6 9 6 9z' fill='%2317365f'/%3E%3Cpath d='M24 1l4 3 3-2 3 4 4 3-4 3-3 4-3-2-4 3-4-3-3 2-3-4-4-3 4-3 3-4 3 2z' fill='%23a32a40'/%3E%3Cpath d='M24 5l5 4-5 4-5-4z' fill='%23f0bd52'/%3E%3C/svg%3E");--girih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='1.500'%3E%3Cpath d='M36 14l6.400 6.600h9.200v9.200L58 36l-6.400 6.200v9.200h-9.200L36 58l-6.400-6.600h-9.200v-9.200L14 36l6.400-6.200v-9.200h9.200zM36 0v14M36 58v14M0 36h14M58 36h14M20.400 20.600L0 0M51.600 20.600L72 0M20.400 51.400L0 72M51.600 51.400L72 72'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){:root{--bg:#11161d;--fg:#e8edf3;--hint:#9fabba;--line:#2a333f;--card:#1a212b;--tint:26%;--link:#79bdf0;color-scheme:dark}}
-/* one glaze per programme, shared by its house, tiles and notes */
-.lech{--c:#9e2a3c}.stom{--c:#0b7078}.farm{--c:#2e6b3a}.bioh{--c:#6c3d92}.eco{--c:#87590a}.it{--c:#2453b8}.avto{--c:#4b6075}.geo{--c:#77492f}.ling{--c:#a12d6f}.jour{--c:#ad461c}.gen{--c:#1d3f73}
+/* Hashar notes. A hashar is neighbours building together: every note is a brick in one wall. */
+:root{--bg:#f7f9fb;--fg:#17202b;--hint:#566273;--line:#d9e0e8;--card:#fff;--tint:9%;--c:#1d5f8a;--link:#17639a;--edge:#8b97a6}
+@media (prefers-color-scheme:dark){:root{--bg:#11161d;--fg:#e8edf3;--hint:#9fabba;--line:#2a333f;--card:#1a212b;--tint:26%;--link:#79bdf0;--edge:#66748a;color-scheme:dark}}
+/* one glaze per programme: its bricks and its notes */
+.lech{--c:#8f2637;--tex:url(b-lech.jpg)}.stom{--c:#0b6a70;--tex:url(b-stom.jpg)}.farm{--c:#2a663a;--tex:url(b-farm.jpg)}.bioh{--c:#653a89;--tex:url(b-bioh.jpg)}.eco{--c:#7d530a;--tex:url(b-eco.jpg)}.it{--c:#2550a8;--tex:url(b-it.jpg)}.avto{--c:#475b6f;--tex:url(b-avto.jpg)}.geo{--c:#6f4329;--tex:url(b-geo.jpg)}.ling{--c:#962e68;--tex:url(b-ling.jpg)}.jour{--c:#a0421d;--tex:url(b-jour.jpg)}.gen{--c:#5d4f42;--tex:url(b-gen.jpg)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:60px}
@@ -18,70 +17,47 @@ h1,h2{text-wrap:balance;letter-spacing:-.02em}
 footer{margin-top:32px;padding:14px 0 32px;border-top:1px solid var(--line);color:var(--hint);font-size:14px}
 footer p{margin:0 0 8px}
 
-/* ---- index: a mahalla at night; each programme is a house, each lit window a finished note ---- */
-.index{background:#141a38;color:#fff;--hint:#c3cbea;--link:#ffd672;--line:#36406e;color-scheme:dark}
-.index main{max-width:none;padding:0}
-.night{position:relative;overflow:hidden;padding:10px 0 6px;background:#141a38}
-.night::after{content:"";position:absolute;right:26px;top:22px;width:34px;height:34px;border-radius:50%;box-shadow:inset 9px -5px 0 0 #f6e7b8;transform:rotate(-160deg)}
-.sky{position:absolute;left:0;bottom:0;width:100%;height:170px}
-.night .in{position:relative;width:100%}
-.index .brand{font-size:17px;font-weight:800;color:#7fd6d8}
-.index h1{font-size:32px;line-height:1.1;font-weight:800;margin:2px 0 0}
-.uz{margin:2px 0 0;color:#ffd672;font-weight:700}
-.lead{margin:6px 0 34px;max-width:32ch;color:#e3e7f7}
-.street{background:#1f2a56}
-.street>div{display:flex;align-items:flex-end;justify-content:center;max-width:460px;margin:0 auto}
-.house{flex:1 1 0;min-width:0;display:block;padding-top:10px;text-align:center;text-decoration:none;color:#fff;position:relative}
-.street{overflow:hidden;isolation:isolate}
-.house::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:0;height:52px;background:#0d1230}
-.house svg{display:block;width:100%;max-width:98px;margin:0 auto;height:auto;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.16,1,.3,1)}
-.house:hover svg,.house:focus-visible svg{transform:scale(1.05)}
-.house span{display:block;line-height:1.25}
-.nm{font-size:12.5px;font-weight:700;padding-top:7px;height:24px;white-space:nowrap;letter-spacing:-.01em}
-.ct{font-size:12px;color:#c3cbea;height:28px}
-.house.mine .nm{color:#ffd672}
-.lit{fill:#ffd672}.off{fill:#0d1430;stroke:rgb(255 255 255/.35);stroke-width:.8}
+/* ---- index: one real wall. Textures are baked (relief, shadow, mortar); every labelled brick sits exactly on the bond of the wall behind it ---- */
+.index main{max-width:none;padding:0;container-type:inline-size;overflow-x:clip}
+.index header{padding-top:8px;padding-bottom:18px}
+.index .brand{font-size:17px;font-weight:800}
+.index h1{font-size:34px;line-height:1.1;font-weight:800;margin:0}
+.lead{margin:6px 0 16px;color:var(--hint);max-width:60ch}
+.bar{display:flex;gap:8px}
+.bar>div{flex:1;min-width:0}
+.bar select,.bar input{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;caret-color:var(--link)}
+.bar select{font-weight:700}
+.bar input::placeholder{color:var(--hint);opacity:1}
+.pick{display:none}
+.pick .all{--c:#c08a62}
+.index .in{max-width:1032px}
+.wall{--w:50cqw;--h:calc(var(--w)*.3125)}
+.bond{list-style:none;margin:0;padding:0;justify-content:center;display:grid;grid-template-columns:repeat(4,calc(var(--w)/2));grid-auto-rows:var(--h);background:url(wall.jpg) 50% 0/calc(var(--w)*4) calc(var(--h)*6)}
+.bond li{grid-column:span 2;display:flex;min-width:0}
+.k{--v:0;position:relative;flex:1;min-width:0;display:grid;place-items:center;padding:4px 11px;text-align:center;font-size:clamp(11.5px,3.35cqw,14px);line-height:1.16;font-weight:800;text-decoration:none;overflow-wrap:break-word;color:#fff;text-shadow:0 -1px 1px rgb(0 0 0/.55),0 1px 2px rgb(0 0 0/.6);background:var(--tex) 0 calc(var(--v)*50%)/100% 300%;transition:filter .16s}
+.bond li:nth-child(3n+2) .k{--v:1}.bond li:nth-child(3n) .k{--v:2}
+.k.gen,.k.eco{color:#1a0b03;text-shadow:0 1px 0 rgb(255 236 200/.6)}
+.k span{max-width:100%}
+.k:focus-visible{outline:3px solid #fff;outline-offset:-5px;z-index:2;box-shadow:0 0 0 3px #17202b}
+@media (hover:hover){.k:hover{filter:brightness(1.16)}}
+.k:active{filter:brightness(.82)}
+/* a course of dressed stone: caps the wall and separates its parts */
+.slab{position:relative;z-index:1;margin:0;min-height:50px;padding:8px max(16px,calc(50cqw - var(--w)*var(--n,1) + 16px));display:flex;align-items:center;justify-content:space-between;gap:12px;color:#2a231a;text-shadow:0 1px 0 rgb(255 255 255/.55);background:linear-gradient(rgb(255 255 255/.34),transparent 16%,transparent 78%,rgb(40 26 12/.42)),url(slab.jpg) 50% 50%/auto 100%;box-shadow:0 9px 12px -3px rgb(24 13 5/.72),0 2px 2px rgb(24 13 5/.5);outline:none}
+h2.slab{font-size:20px;font-weight:800;min-height:58px;line-height:1.15}
+h3.slab{font-size:16px;font-weight:800;min-height:44px}
+.slab small{font-size:14px;font-weight:700;white-space:nowrap}
+.slab a{color:#143f66}
+.later,.none{font-size:14px;font-weight:600}
+.base{height:22px;background:linear-gradient(rgb(24 13 5/.5),transparent)}
+.index footer{margin-top:6px;border:0}
 @media (prefers-reduced-motion:no-preference){
-  .lit{animation:lit .5s backwards;animation-delay:calc(var(--i)*55ms + 200ms)}
-  @keyframes lit{from{fill:#0d1430}}
-}
-.find{display:flex;gap:8px;padding-top:16px;padding-bottom:16px}
-.find input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid #56619a;border-radius:6px;background:#1f2a56;color:#fff;font:inherit;caret-color:#ffd672}
-.find input::placeholder{color:#c3cbea;opacity:1}
-.allbtn{flex:none;display:flex;align-items:center;padding:0 16px;border-radius:6px;background:#0b7078;color:#fff;font-weight:700;text-decoration:none}
-.index footer{margin-top:0;border:0}
-
-/* inside a house: majolica wall in the programme's own glaze */
-.yard{background:color-mix(in srgb,var(--c) 42%,#0b1026);padding:4px 0 26px}
-.up{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
-.yard h2{font-size:28px;line-height:1.14;font-weight:800;margin:2px 0 2px;outline:none;overflow-wrap:break-word}
-.yard h3{font-size:16px;font-weight:700;margin:18px 0 8px}
-.hint{margin:0 0 12px;color:#dfe4f5;font-size:14px}
-.adras{height:18px;background:var(--adras) 0 0/48px 18px repeat-x,#f4ead2}
-.mj{list-style:none;margin:0;padding:3px;display:flex;flex-wrap:wrap;gap:3px;background:#f4ead2}
-.mj li{flex:1 1 30%;display:flex;min-width:0}
-.t{--g:var(--c);--s:#f4ead2;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:102px;padding:9px 5px 8px;background:var(--g);color:#fff;text-align:center;font-size:12px;line-height:1.22;font-weight:700;text-decoration:none;hyphens:manual;overflow-wrap:break-word;transition:filter .15s}
-.t svg{flex:none;width:46px;height:46px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.t span{margin:auto 0;max-width:100%}
-.mj li:nth-child(3n+2) .t{--s:#8fe0e0}
-.mj li:nth-child(3n) .t{--s:#f3c565}
-.mj li:nth-child(even) .t{--g:color-mix(in srgb,var(--c) 80%,#000)}
-.t:hover{filter:brightness(1.13)}
-.t:hover svg{transform:rotate(45deg)}
-.wait{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.wait a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:7px 13px;border:1.5px dashed rgb(255 255 255/.5);border-radius:4px;color:#fff;font-size:14px;line-height:1.25;text-decoration:none}
-.wait b{color:#ffd672}
-.wait a:hover{border-color:#ffd672}
-.later{margin:14px 0 0;font-size:14px;color:#dfe4f5}
-.none{margin:12px 0}
-@media (prefers-reduced-motion:no-preference){
-  .lay .mj li{animation:lay .36s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*16ms)}
-  @keyframes lay{from{transform:translateY(12px);opacity:.3}}
+  .lay .bond li{animation:lay .34s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i)*22ms)}
+  @keyframes lay{from{transform:translateY(-26px) scale(1.12);opacity:0}}
 }
 
 /* ---- a note ---- */
-.top{background:var(--girih) center top/72px 72px,var(--c);color:#fff;padding:4px 0 0}
-.top .adras{margin-top:16px}
+.top{background:var(--c);color:#fff;padding:4px 0 0}
+.course{height:36px;margin-top:16px;background:var(--tex) 50% 0/115px 108px;box-shadow:inset 0 7px 7px -4px rgb(0 0 0/.55)}
 .top .brand{color:#fff}
 .top h1{font-size:28px;line-height:1.15;font-weight:800;margin:4px 0 6px;overflow-wrap:break-word}
 .who,.meta{margin:0;font-size:14px;color:color-mix(in srgb,var(--c) 12%,#fff)}
@@ -117,5 +93,11 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--hint);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
 details[open] summary::after{transform:rotate(225deg)}
 .note-page .ans{margin:0 0 11px;padding:8px 13px;border-radius:4px;background:var(--c);color:#fff;font-weight:600}
-@media (min-width:640px){.index h1{font-size:44px}.top h1{font-size:36px}.street{padding:0 max(20px,calc(50% - 480px))}.house svg{max-width:120px}.nm{font-size:14px}.night::after{right:12%;top:40px;width:46px;height:46px}.sky{height:230px}.street>div{display:contents}.street{display:flex;flex-wrap:wrap;align-items:flex-end}.house{flex:0 0 20%}.mj li{flex-basis:18%}.t{font-size:14px;min-height:124px}.t svg{width:58px;height:58px}.yard h2{font-size:38px}}
+@media (min-width:640px){.index h1{font-size:46px}.top h1{font-size:36px}.index header{padding-top:16px;padding-bottom:24px}.bar{max-width:340px}.sel{display:none}
+  .pick{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.pick a{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--fg);font-weight:600;text-decoration:none;border-bottom:3px solid transparent}.pick a::before{content:"";width:26px;height:9px;border-radius:2px;background:var(--c,#c79a74)}.pick a:hover,.pick a[aria-current]{border-color:var(--c,#c79a74)}.pick a[aria-current]{font-weight:800}
+  .wall{--w:min(25cqw,250px);--n:2}.bond{grid-template-columns:repeat(8,calc(var(--w)/2))}.k{font-size:15px;padding:4px 18px}h2.slab{font-size:24px;min-height:66px}h3.slab{font-size:18px;min-height:50px}}
+/* running bond: every other course starts half a brick in */
+@media (max-width:639.98px){.bond li:nth-child(3n){grid-column:2/4}}
+@media (min-width:640px){.bond li:nth-child(7n+5){grid-column:2/4}}
+@media (prefers-color-scheme:dark){.wall{filter:brightness(.86)}}
 @media print{.toc,footer,.brand{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}

@@ -1,37 +1,40 @@
-// Hashar notes: the mahalla (home), one house at a time, search; current topic in a note's menu.
+// Hashar notes: programme picker + search on the wall, current topic in a note's menu.
 (() => {
   const $ = (s, r = document) => [...r.querySelectorAll(s)];
-  const yards = $('.yard');
-  if (yards.length) {
-    const home = document.getElementById('home'), all = document.getElementById('all'), input = document.getElementById('s');
-    const find = document.querySelector('.find'), tiles = $('.t', all), none = all.querySelector('.none');
+  const walls = $('.wall');
+  if (walls.length) {
+    const all = document.getElementById('all'), input = document.getElementById('s'), sel = document.getElementById('d');
+    const bricks = $('.k', all), none = all.querySelector('.none');
     const store = { get() { try { return localStorage.getItem('hashar-prog'); } catch { return null; } }, set(v) { try { localStorage.setItem('hashar-prog', v); } catch {} } };
-    const norm = s => s.toLowerCase().replace(/ё/g, 'е');
-    const mine = () => $('.house').forEach(h => h.classList.toggle('mine', h.getAttribute('href') === '#' + store.get()));
-    yards.forEach(y => $('.mj li', y).forEach((li, i) => li.style.setProperty('--i', Math.min(i, 20))));
-    const show = (id, lay) => {
-      home.hidden = !!id;
-      find.hidden = !!id && id !== 'all';
-      yards.forEach(y => { y.hidden = y.id !== id; y.classList.toggle('lay', !!lay && y.id === id); });
-    };
+    const norm = s => s.toLowerCase().replace(/\u00ad/g, '').replace(/ё/g, 'е');
+    const known = id => walls.some(w => w.id === id);
+    walls.forEach(w => $('.bond li', w).forEach((li, i) => li.style.setProperty('--i', Math.min(i, 24))));
+    const show = (id, lay) => walls.forEach(w => { w.hidden = w.id !== id; w.classList.toggle('lay', !!lay && w.id === id); });
+    // bricks that do not match leave the wall, so the bond closes up without holes
+    const items = bricks.map(b => b.parentNode), list = items[0].parentNode;
     const filter = () => {
       const q = norm(input.value.trim());
-      let n = 0;
-      tiles.forEach(t => { const ok = norm(t.textContent + ' ' + t.dataset.t).includes(q); t.parentNode.hidden = !ok; n += ok; });
-      none.hidden = n > 0;
+      const hit = items.filter((li, i) => norm(bricks[i].textContent + ' ' + bricks[i].dataset.t).includes(q));
+      list.replaceChildren(...hit);
+      none.hidden = hit.length > 0;
     };
-    const current = () => { const id = location.hash.slice(1); return yards.some(y => y.id === id) ? id : ''; };
+    const current = () => { const h = location.hash.slice(1), s = store.get(); return known(h) ? h : known(s) ? s : 'all'; };
     const route = moved => {
       const id = current();
-      input.value = ''; filter(); show(id, moved);
-      if (/^p\d/.test(id)) store.set(id);
-      mine();
-      if (moved) { scrollTo(0, 0); if (id) document.querySelector('#' + id + ' h2').focus({ preventScroll: true }); }
+      if (input.value) { input.value = ''; filter(); }
+      show(id, moved);
+      sel.value = id;
+      store.set(id);
+      $('.pick a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     };
+    // replaceState + route: picking a programme must not scroll the page to the anchor
+    const go = id => { history.pushState(null, '', '#' + id); route(true); };
+    sel.addEventListener('change', () => go(sel.value));
+    $('.pick a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
     input.addEventListener('input', () => { filter(); show(input.value.trim() ? 'all' : current()); });
-    addEventListener('hashchange', () => route(true));
+    addEventListener('popstate', () => route(true));
     route(false);
-    if (current()) scrollTo(0, 0);
+    if (location.hash) requestAnimationFrame(() => scrollTo(0, 0));
     return;
   }
   const links = $('.toc a'), strip = document.querySelector('.toc div');
