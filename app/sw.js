@@ -1,6 +1,6 @@
 // Hashar service worker: makes the app installable and opens it offline with the last cached version.
 // API calls (workers.dev) and Telegram scripts always go to the network.
-const CACHE = 'hashar-v3';
+const CACHE = 'hashar-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -11,9 +11,10 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return; // network only
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/audio/')) return; // network only
   // network first, so a new version shows up at once; cache as fallback offline
   e.respondWith(fetch(e.request).then(r => {
+    if (r.status !== 200) return r;
     const copy = r.clone();
     caches.open(CACHE).then(c => c.put(e.request, copy));
     return r;
